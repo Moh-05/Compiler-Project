@@ -13,6 +13,9 @@
     "node_modules": true,
     "package-lock.json": true,
     "package.json": true,
-    "src/JavaScriptLexer.java": true
+    "src/JavaScriptLexer.java": true,
+    "src/JavaScriptParser.java": true,
+    "src/JavaScriptParserBaseListener.java": true,
+    "src/JavaScriptParserListener.java": true
   }
 }

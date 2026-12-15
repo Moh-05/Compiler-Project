@@ -169,4 +169,4 @@ TEMPLATE_END: '`' -> popMode;
 
 TEMPLATE_INTERP: '${' .*? '}';
 
-TEMPLATE_CHARS: ~[`$\\\r\n]+ | [\r\n] | '$' ~[`{] | '\\' .;
+TEMPLATE_CHARS: ~[`$\\\r\n]+ | [\r\n] | '$' ~[`] | '\\' .;
