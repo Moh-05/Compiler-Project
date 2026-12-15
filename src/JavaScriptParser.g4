@@ -53,7 +53,10 @@ exprStmt
 
 expression
     : accessExpr                                                           # AccessExpression
-    | <assoc=right> op=(NOT | BIT_NOT | PLUS | MINUS | TYPEOF) expression  # UnaryExpr
+    // ========================================================================
+    // EDITED BY DARK ME (aka Ibrahim) - Added AWAIT to the unary operators.
+    // ========================================================================
+    | <assoc=right> op=(NOT | BIT_NOT | PLUS | MINUS | TYPEOF | AWAIT) expression # UnaryExpr
     | <assoc=right> expression EXP expression                              # PowerExpr
     | expression op=(MULT | DIV | MOD) expression                          # MulDivExpr
     | expression op=(PLUS | MINUS) expression                              # AddSubExpr
@@ -63,6 +66,10 @@ expression
     | expression op=(OR | NULLISH) expression                              # LogicalOrExpr
     | <assoc=right> expression QUESTION expression COLON expression        # TernaryExpr
     | <assoc=right> IDENTIFIER ASSIGN expression                           # AssignExpr
+    // ========================================================================
+    // EDITED BY DARK ME (aka Ibrahim) - Enabled yield and yield* via Part 5.
+    // ========================================================================
+    | yieldExpr                                                            # YieldExpression
     ;
 
 // ============================================================================
@@ -138,14 +145,35 @@ templateLiteral
 // ============================================================================
 
 functionDecl
-    : FUNCTION IDENTIFIER LPAREN paramList? RPAREN block
+    : ASYNC? FUNCTION MULT? IDENTIFIER LPAREN paramList? RPAREN block
     ;
 
 functionExpr
-    : FUNCTION IDENTIFIER? LPAREN paramList? RPAREN block                  # NormalFuncExpr
-    | IDENTIFIER ARROW expression                                          # ArrowFuncSimple
+    : ASYNC? FUNCTION MULT? IDENTIFIER? LPAREN paramList? RPAREN block     # NormalFuncExpr
+    | ASYNC? IDENTIFIER ARROW arrowBody                                    # ArrowFuncSimple
+    | ASYNC? LPAREN paramList? RPAREN ARROW arrowBody                      # ArrowFuncParen
+    ;
+
+arrowBody
+    : block
+    // A leading { starts a block. Wrap an object result in parentheses.
+    | {_input.LA(1) != LBRACE}? expression
     ;
 
 paramList
-    : IDENTIFIER (COMMA IDENTIFIER)*
+    : parameter (COMMA parameter)* (COMMA restParameter?)?
+    | restParameter
+    ;
+
+parameter
+    : IDENTIFIER (ASSIGN expression)?
+    ;
+
+restParameter
+    : ELLIPSIS IDENTIFIER
+    ;
+
+// Part 2 references this rule from expression. Delegation needs an operand.
+yieldExpr
+    : YIELD (MULT expression | expression)?
     ;
