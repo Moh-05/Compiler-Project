@@ -271,45 +271,209 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitTernaryExpr(JavaScriptParser.TernaryExprContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JavaScriptParser#ifStmt}.
+	 * Enter a parse tree produced by the {@code IfElseStmt}
+	 * labeled alternative in {@link JavaScriptParser#ifStmt}.
 	 * @param ctx the parse tree
 	 */
-	void enterIfStmt(JavaScriptParser.IfStmtContext ctx);
+	void enterIfElseStmt(JavaScriptParser.IfElseStmtContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JavaScriptParser#ifStmt}.
+	 * Exit a parse tree produced by the {@code IfElseStmt}
+	 * labeled alternative in {@link JavaScriptParser#ifStmt}.
 	 * @param ctx the parse tree
 	 */
-	void exitIfStmt(JavaScriptParser.IfStmtContext ctx);
+	void exitIfElseStmt(JavaScriptParser.IfElseStmtContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JavaScriptParser#loopStmt}.
+	 * Enter a parse tree produced by the {@code WhileStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
 	 * @param ctx the parse tree
 	 */
-	void enterLoopStmt(JavaScriptParser.LoopStmtContext ctx);
+	void enterWhileStmt(JavaScriptParser.WhileStmtContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JavaScriptParser#loopStmt}.
+	 * Exit a parse tree produced by the {@code WhileStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
 	 * @param ctx the parse tree
 	 */
-	void exitLoopStmt(JavaScriptParser.LoopStmtContext ctx);
+	void exitWhileStmt(JavaScriptParser.WhileStmtContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JavaScriptParser#switchStmt}.
+	 * Enter a parse tree produced by the {@code DoWhileStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
 	 * @param ctx the parse tree
 	 */
-	void enterSwitchStmt(JavaScriptParser.SwitchStmtContext ctx);
+	void enterDoWhileStmt(JavaScriptParser.DoWhileStmtContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JavaScriptParser#switchStmt}.
+	 * Exit a parse tree produced by the {@code DoWhileStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
 	 * @param ctx the parse tree
 	 */
-	void exitSwitchStmt(JavaScriptParser.SwitchStmtContext ctx);
+	void exitDoWhileStmt(JavaScriptParser.DoWhileStmtContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JavaScriptParser#tryStmt}.
+	 * Enter a parse tree produced by the {@code ClassicForStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
 	 * @param ctx the parse tree
 	 */
-	void enterTryStmt(JavaScriptParser.TryStmtContext ctx);
+	void enterClassicForStmt(JavaScriptParser.ClassicForStmtContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JavaScriptParser#tryStmt}.
+	 * Exit a parse tree produced by the {@code ClassicForStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
 	 * @param ctx the parse tree
 	 */
-	void exitTryStmt(JavaScriptParser.TryStmtContext ctx);
+	void exitClassicForStmt(JavaScriptParser.ClassicForStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForInStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterForInStmt(JavaScriptParser.ForInStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForInStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitForInStmt(JavaScriptParser.ForInStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForOfStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterForOfStmt(JavaScriptParser.ForOfStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForOfStmt}
+	 * labeled alternative in {@link JavaScriptParser#loopStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitForOfStmt(JavaScriptParser.ForOfStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForVarDeclInit}
+	 * labeled alternative in {@link JavaScriptParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void enterForVarDeclInit(JavaScriptParser.ForVarDeclInitContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForVarDeclInit}
+	 * labeled alternative in {@link JavaScriptParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void exitForVarDeclInit(JavaScriptParser.ForVarDeclInitContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForExprInit}
+	 * labeled alternative in {@link JavaScriptParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void enterForExprInit(JavaScriptParser.ForExprInitContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForExprInit}
+	 * labeled alternative in {@link JavaScriptParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void exitForExprInit(JavaScriptParser.ForExprInitContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code VarKeyword}
+	 * labeled alternative in {@link JavaScriptParser#varKind}.
+	 * @param ctx the parse tree
+	 */
+	void enterVarKeyword(JavaScriptParser.VarKeywordContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code VarKeyword}
+	 * labeled alternative in {@link JavaScriptParser#varKind}.
+	 * @param ctx the parse tree
+	 */
+	void exitVarKeyword(JavaScriptParser.VarKeywordContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LetKeyword}
+	 * labeled alternative in {@link JavaScriptParser#varKind}.
+	 * @param ctx the parse tree
+	 */
+	void enterLetKeyword(JavaScriptParser.LetKeywordContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LetKeyword}
+	 * labeled alternative in {@link JavaScriptParser#varKind}.
+	 * @param ctx the parse tree
+	 */
+	void exitLetKeyword(JavaScriptParser.LetKeywordContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ConstKeyword}
+	 * labeled alternative in {@link JavaScriptParser#varKind}.
+	 * @param ctx the parse tree
+	 */
+	void enterConstKeyword(JavaScriptParser.ConstKeywordContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ConstKeyword}
+	 * labeled alternative in {@link JavaScriptParser#varKind}.
+	 * @param ctx the parse tree
+	 */
+	void exitConstKeyword(JavaScriptParser.ConstKeywordContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SwitchBlockStmt}
+	 * labeled alternative in {@link JavaScriptParser#switchStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitchBlockStmt(JavaScriptParser.SwitchBlockStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SwitchBlockStmt}
+	 * labeled alternative in {@link JavaScriptParser#switchStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitchBlockStmt(JavaScriptParser.SwitchBlockStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SwitchCaseClause}
+	 * labeled alternative in {@link JavaScriptParser#switchCase}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitchCaseClause(JavaScriptParser.SwitchCaseClauseContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SwitchCaseClause}
+	 * labeled alternative in {@link JavaScriptParser#switchCase}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitchCaseClause(JavaScriptParser.SwitchCaseClauseContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code DefaultCaseClause}
+	 * labeled alternative in {@link JavaScriptParser#defaultClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterDefaultCaseClause(JavaScriptParser.DefaultCaseClauseContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code DefaultCaseClause}
+	 * labeled alternative in {@link JavaScriptParser#defaultClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitDefaultCaseClause(JavaScriptParser.DefaultCaseClauseContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code TryCatchStmt}
+	 * labeled alternative in {@link JavaScriptParser#tryStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterTryCatchStmt(JavaScriptParser.TryCatchStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code TryCatchStmt}
+	 * labeled alternative in {@link JavaScriptParser#tryStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitTryCatchStmt(JavaScriptParser.TryCatchStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code CatchClauseBlock}
+	 * labeled alternative in {@link JavaScriptParser#catchClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterCatchClauseBlock(JavaScriptParser.CatchClauseBlockContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code CatchClauseBlock}
+	 * labeled alternative in {@link JavaScriptParser#catchClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitCatchClauseBlock(JavaScriptParser.CatchClauseBlockContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code FinallyClauseBlock}
+	 * labeled alternative in {@link JavaScriptParser#finallyClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterFinallyClauseBlock(JavaScriptParser.FinallyClauseBlockContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code FinallyClauseBlock}
+	 * labeled alternative in {@link JavaScriptParser#finallyClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitFinallyClauseBlock(JavaScriptParser.FinallyClauseBlockContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link JavaScriptParser#accessExpr}.
 	 * @param ctx the parse tree

@@ -36,16 +36,18 @@ public class JavaScriptParser extends Parser {
 	public static final int
 		RULE_program = 0, RULE_statement = 1, RULE_block = 2, RULE_varDecl = 3, 
 		RULE_returnStmt = 4, RULE_exprStmt = 5, RULE_expression = 6, RULE_ifStmt = 7, 
-		RULE_loopStmt = 8, RULE_switchStmt = 9, RULE_tryStmt = 10, RULE_accessExpr = 11, 
-		RULE_argList = 12, RULE_primaryExpr = 13, RULE_arrayLiteral = 14, RULE_objectLiteral = 15, 
-		RULE_templateLiteral = 16, RULE_functionDecl = 17, RULE_functionExpr = 18, 
-		RULE_paramList = 19;
+		RULE_loopStmt = 8, RULE_forInit = 9, RULE_varKind = 10, RULE_switchStmt = 11, 
+		RULE_switchCase = 12, RULE_defaultClause = 13, RULE_tryStmt = 14, RULE_catchClause = 15, 
+		RULE_finallyClause = 16, RULE_accessExpr = 17, RULE_argList = 18, RULE_primaryExpr = 19, 
+		RULE_arrayLiteral = 20, RULE_objectLiteral = 21, RULE_templateLiteral = 22, 
+		RULE_functionDecl = 23, RULE_functionExpr = 24, RULE_paramList = 25;
 	private static String[] makeRuleNames() {
 		return new String[] {
 			"program", "statement", "block", "varDecl", "returnStmt", "exprStmt", 
-			"expression", "ifStmt", "loopStmt", "switchStmt", "tryStmt", "accessExpr", 
-			"argList", "primaryExpr", "arrayLiteral", "objectLiteral", "templateLiteral", 
-			"functionDecl", "functionExpr", "paramList"
+			"expression", "ifStmt", "loopStmt", "forInit", "varKind", "switchStmt", 
+			"switchCase", "defaultClause", "tryStmt", "catchClause", "finallyClause", 
+			"accessExpr", "argList", "primaryExpr", "arrayLiteral", "objectLiteral", 
+			"templateLiteral", "functionDecl", "functionExpr", "paramList"
 		};
 	}
 	public static final String[] ruleNames = makeRuleNames();
@@ -170,21 +172,21 @@ public class JavaScriptParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(43);
+			setState(55);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640713204179472L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 707005447L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640713204720144L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 707005447L) != 0)) {
 				{
 				{
-				setState(40);
+				setState(52);
 				statement();
 				}
 				}
-				setState(45);
+				setState(57);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(46);
+			setState(58);
 			match(EOF);
 			}
 		}
@@ -247,76 +249,76 @@ public class JavaScriptParser extends Parser {
 		StatementContext _localctx = new StatementContext(_ctx, getState());
 		enterRule(_localctx, 2, RULE_statement);
 		try {
-			setState(58);
+			setState(70);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,1,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(48);
+				setState(60);
 				block();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(49);
+				setState(61);
 				varDecl();
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(50);
+				setState(62);
 				returnStmt();
 				}
 				break;
 			case 4:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(51);
+				setState(63);
 				ifStmt();
 				}
 				break;
 			case 5:
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(52);
+				setState(64);
 				loopStmt();
 				}
 				break;
 			case 6:
 				enterOuterAlt(_localctx, 6);
 				{
-				setState(53);
+				setState(65);
 				switchStmt();
 				}
 				break;
 			case 7:
 				enterOuterAlt(_localctx, 7);
 				{
-				setState(54);
+				setState(66);
 				tryStmt();
 				}
 				break;
 			case 8:
 				enterOuterAlt(_localctx, 8);
 				{
-				setState(55);
+				setState(67);
 				functionDecl();
 				}
 				break;
 			case 9:
 				enterOuterAlt(_localctx, 9);
 				{
-				setState(56);
+				setState(68);
 				exprStmt();
 				}
 				break;
 			case 10:
 				enterOuterAlt(_localctx, 10);
 				{
-				setState(57);
+				setState(69);
 				match(SEMI);
 				}
 				break;
@@ -364,23 +366,23 @@ public class JavaScriptParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(60);
+			setState(72);
 			match(LBRACE);
-			setState(64);
+			setState(76);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640713204179472L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 707005447L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640713204720144L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 707005447L) != 0)) {
 				{
 				{
-				setState(61);
+				setState(73);
 				statement();
 				}
 				}
-				setState(66);
+				setState(78);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(67);
+			setState(79);
 			match(RBRACE);
 			}
 		}
@@ -427,7 +429,7 @@ public class JavaScriptParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(69);
+			setState(81);
 			_la = _input.LA(1);
 			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 566935683584L) != 0)) ) {
 			_errHandler.recoverInline(this);
@@ -437,21 +439,21 @@ public class JavaScriptParser extends Parser {
 				_errHandler.reportMatch(this);
 				consume();
 			}
-			setState(70);
+			setState(82);
 			match(IDENTIFIER);
-			setState(73);
+			setState(85);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==ASSIGN) {
 				{
-				setState(71);
+				setState(83);
 				match(ASSIGN);
-				setState(72);
+				setState(84);
 				expression(0);
 				}
 			}
 
-			setState(75);
+			setState(87);
 			match(SEMI);
 			}
 		}
@@ -494,19 +496,19 @@ public class JavaScriptParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(77);
+			setState(89);
 			match(RETURN);
-			setState(79);
+			setState(91);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640072580866064L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 704908295L) != 0)) {
 				{
-				setState(78);
+				setState(90);
 				expression(0);
 				}
 			}
 
-			setState(81);
+			setState(93);
 			match(SEMI);
 			}
 		}
@@ -547,9 +549,9 @@ public class JavaScriptParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(83);
+			setState(95);
 			expression(0);
-			setState(84);
+			setState(96);
 			match(SEMI);
 			}
 		}
@@ -943,7 +945,7 @@ public class JavaScriptParser extends Parser {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(90);
+			setState(102);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case FUNCTION:
@@ -967,7 +969,7 @@ public class JavaScriptParser extends Parser {
 				_ctx = _localctx;
 				_prevctx = _localctx;
 
-				setState(87);
+				setState(99);
 				accessExpr();
 				}
 				break;
@@ -985,7 +987,7 @@ public class JavaScriptParser extends Parser {
 				_localctx = new UnaryExprContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(88);
+				setState(100);
 				((UnaryExprContext)_localctx).op = _input.LT(1);
 				_la = _input.LA(1);
 				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 42949681168L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 265223L) != 0)) ) {
@@ -996,7 +998,7 @@ public class JavaScriptParser extends Parser {
 					_errHandler.reportMatch(this);
 					consume();
 				}
-				setState(89);
+				setState(101);
 				expression(15);
 				}
 				break;
@@ -1004,7 +1006,7 @@ public class JavaScriptParser extends Parser {
 				throw new NoViableAltException(this);
 			}
 			_ctx.stop = _input.LT(-1);
-			setState(141);
+			setState(153);
 			_errHandler.sync(this);
 			_alt = getInterpreter().adaptivePredict(_input,7,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
@@ -1012,18 +1014,18 @@ public class JavaScriptParser extends Parser {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
 					_prevctx = _localctx;
 					{
-					setState(139);
+					setState(151);
 					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,6,_ctx) ) {
 					case 1:
 						{
 						_localctx = new PowerExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(92);
+						setState(104);
 						if (!(precpred(_ctx, 14))) throw new FailedPredicateException(this, "precpred(_ctx, 14)");
-						setState(93);
+						setState(105);
 						match(EXP);
-						setState(94);
+						setState(106);
 						expression(14);
 						}
 						break;
@@ -1031,9 +1033,9 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new MulDivExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(95);
+						setState(107);
 						if (!(precpred(_ctx, 13))) throw new FailedPredicateException(this, "precpred(_ctx, 13)");
-						setState(96);
+						setState(108);
 						((MulDivExprContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !(((((_la - 87)) & ~0x3f) == 0 && ((1L << (_la - 87)) & 7L) != 0)) ) {
@@ -1044,7 +1046,7 @@ public class JavaScriptParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(97);
+						setState(109);
 						expression(14);
 						}
 						break;
@@ -1052,9 +1054,9 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new AddSubExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(98);
+						setState(110);
 						if (!(precpred(_ctx, 12))) throw new FailedPredicateException(this, "precpred(_ctx, 12)");
-						setState(99);
+						setState(111);
 						((AddSubExprContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !(_la==PLUS || _la==MINUS) ) {
@@ -1065,7 +1067,7 @@ public class JavaScriptParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(100);
+						setState(112);
 						expression(13);
 						}
 						break;
@@ -1073,9 +1075,9 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new ShiftExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(101);
+						setState(113);
 						if (!(precpred(_ctx, 11))) throw new FailedPredicateException(this, "precpred(_ctx, 11)");
-						setState(102);
+						setState(114);
 						((ShiftExprContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !(((((_la - 67)) & ~0x3f) == 0 && ((1L << (_la - 67)) & 7L) != 0)) ) {
@@ -1086,7 +1088,7 @@ public class JavaScriptParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(103);
+						setState(115);
 						expression(12);
 						}
 						break;
@@ -1094,9 +1096,9 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new RelationalExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(104);
+						setState(116);
 						if (!(precpred(_ctx, 10))) throw new FailedPredicateException(this, "precpred(_ctx, 10)");
-						setState(105);
+						setState(117);
 						((RelationalExprContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !(((((_la - 23)) & ~0x3f) == 0 && ((1L << (_la - 23)) & 435406604599301L) != 0)) ) {
@@ -1107,7 +1109,7 @@ public class JavaScriptParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(106);
+						setState(118);
 						expression(11);
 						}
 						break;
@@ -1115,9 +1117,9 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new EqualityExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(107);
+						setState(119);
 						if (!(precpred(_ctx, 9))) throw new FailedPredicateException(this, "precpred(_ctx, 9)");
-						setState(108);
+						setState(120);
 						((EqualityExprContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !(((((_la - 61)) & ~0x3f) == 0 && ((1L << (_la - 61)) & 15L) != 0)) ) {
@@ -1128,7 +1130,7 @@ public class JavaScriptParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(109);
+						setState(121);
 						expression(10);
 						}
 						break;
@@ -1136,11 +1138,11 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new BitAndExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(110);
+						setState(122);
 						if (!(precpred(_ctx, 8))) throw new FailedPredicateException(this, "precpred(_ctx, 8)");
-						setState(111);
+						setState(123);
 						match(BIT_AND);
-						setState(112);
+						setState(124);
 						expression(9);
 						}
 						break;
@@ -1148,11 +1150,11 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new BitXorExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(113);
+						setState(125);
 						if (!(precpred(_ctx, 7))) throw new FailedPredicateException(this, "precpred(_ctx, 7)");
-						setState(114);
+						setState(126);
 						match(BIT_XOR);
-						setState(115);
+						setState(127);
 						expression(8);
 						}
 						break;
@@ -1160,11 +1162,11 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new BitOrExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(116);
+						setState(128);
 						if (!(precpred(_ctx, 6))) throw new FailedPredicateException(this, "precpred(_ctx, 6)");
-						setState(117);
+						setState(129);
 						match(BIT_OR);
-						setState(118);
+						setState(130);
 						expression(7);
 						}
 						break;
@@ -1172,11 +1174,11 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new LogicalAndExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(119);
+						setState(131);
 						if (!(precpred(_ctx, 5))) throw new FailedPredicateException(this, "precpred(_ctx, 5)");
-						setState(120);
+						setState(132);
 						match(AND);
-						setState(121);
+						setState(133);
 						expression(6);
 						}
 						break;
@@ -1184,11 +1186,11 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new LogicalOrExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(122);
+						setState(134);
 						if (!(precpred(_ctx, 4))) throw new FailedPredicateException(this, "precpred(_ctx, 4)");
-						setState(123);
+						setState(135);
 						match(OR);
-						setState(124);
+						setState(136);
 						expression(5);
 						}
 						break;
@@ -1196,11 +1198,11 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new NullishExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(125);
+						setState(137);
 						if (!(precpred(_ctx, 3))) throw new FailedPredicateException(this, "precpred(_ctx, 3)");
-						setState(126);
+						setState(138);
 						match(NULLISH);
-						setState(127);
+						setState(139);
 						expression(4);
 						}
 						break;
@@ -1208,15 +1210,15 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new TernaryExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(128);
+						setState(140);
 						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
-						setState(129);
+						setState(141);
 						match(QUESTION);
-						setState(130);
+						setState(142);
 						expression(0);
-						setState(131);
+						setState(143);
 						match(COLON);
-						setState(132);
+						setState(144);
 						expression(2);
 						}
 						break;
@@ -1224,9 +1226,9 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new AssignExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(134);
+						setState(146);
 						if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");
-						setState(135);
+						setState(147);
 						((AssignExprContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !(((((_la - 79)) & ~0x3f) == 0 && ((1L << (_la - 79)) & 63L) != 0)) ) {
@@ -1237,7 +1239,7 @@ public class JavaScriptParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(136);
+						setState(148);
 						expression(1);
 						}
 						break;
@@ -1245,9 +1247,9 @@ public class JavaScriptParser extends Parser {
 						{
 						_localctx = new PostfixExprContext(new ExpressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(137);
+						setState(149);
 						if (!(precpred(_ctx, 16))) throw new FailedPredicateException(this, "precpred(_ctx, 16)");
-						setState(138);
+						setState(150);
 						((PostfixExprContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !(_la==INCREMENT || _la==DECREMENT) ) {
@@ -1263,7 +1265,7 @@ public class JavaScriptParser extends Parser {
 					}
 					} 
 				}
-				setState(143);
+				setState(155);
 				_errHandler.sync(this);
 				_alt = getInterpreter().adaptivePredict(_input,7,_ctx);
 			}
@@ -1282,6 +1284,18 @@ public class JavaScriptParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class IfStmtContext extends ParserRuleContext {
+		public IfStmtContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_ifStmt; }
+	 
+		public IfStmtContext() { }
+		public void copyFrom(IfStmtContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class IfElseStmtContext extends IfStmtContext {
 		public TerminalNode IF() { return getToken(JavaScriptParser.IF, 0); }
 		public TerminalNode LPAREN() { return getToken(JavaScriptParser.LPAREN, 0); }
 		public ExpressionContext expression() {
@@ -1295,17 +1309,14 @@ public class JavaScriptParser extends Parser {
 			return getRuleContext(StatementContext.class,i);
 		}
 		public TerminalNode ELSE() { return getToken(JavaScriptParser.ELSE, 0); }
-		public IfStmtContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_ifStmt; }
+		public IfElseStmtContext(IfStmtContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterIfStmt(this);
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterIfElseStmt(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitIfStmt(this);
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitIfElseStmt(this);
 		}
 	}
 
@@ -1313,26 +1324,27 @@ public class JavaScriptParser extends Parser {
 		IfStmtContext _localctx = new IfStmtContext(_ctx, getState());
 		enterRule(_localctx, 14, RULE_ifStmt);
 		try {
+			_localctx = new IfElseStmtContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(144);
+			setState(156);
 			match(IF);
-			setState(145);
+			setState(157);
 			match(LPAREN);
-			setState(146);
+			setState(158);
 			expression(0);
-			setState(147);
+			setState(159);
 			match(RPAREN);
-			setState(148);
+			setState(160);
 			statement();
-			setState(151);
+			setState(163);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,8,_ctx) ) {
 			case 1:
 				{
-				setState(149);
+				setState(161);
 				match(ELSE);
-				setState(150);
+				setState(162);
 				statement();
 				}
 				break;
@@ -1352,6 +1364,75 @@ public class JavaScriptParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class LoopStmtContext extends ParserRuleContext {
+		public LoopStmtContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_loopStmt; }
+	 
+		public LoopStmtContext() { }
+		public void copyFrom(LoopStmtContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ForInStmtContext extends LoopStmtContext {
+		public TerminalNode FOR() { return getToken(JavaScriptParser.FOR, 0); }
+		public TerminalNode LPAREN() { return getToken(JavaScriptParser.LPAREN, 0); }
+		public TerminalNode IDENTIFIER() { return getToken(JavaScriptParser.IDENTIFIER, 0); }
+		public TerminalNode IN() { return getToken(JavaScriptParser.IN, 0); }
+		public ExpressionContext expression() {
+			return getRuleContext(ExpressionContext.class,0);
+		}
+		public TerminalNode RPAREN() { return getToken(JavaScriptParser.RPAREN, 0); }
+		public StatementContext statement() {
+			return getRuleContext(StatementContext.class,0);
+		}
+		public VarKindContext varKind() {
+			return getRuleContext(VarKindContext.class,0);
+		}
+		public ForInStmtContext(LoopStmtContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterForInStmt(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitForInStmt(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ClassicForStmtContext extends LoopStmtContext {
+		public TerminalNode FOR() { return getToken(JavaScriptParser.FOR, 0); }
+		public TerminalNode LPAREN() { return getToken(JavaScriptParser.LPAREN, 0); }
+		public List<TerminalNode> SEMI() { return getTokens(JavaScriptParser.SEMI); }
+		public TerminalNode SEMI(int i) {
+			return getToken(JavaScriptParser.SEMI, i);
+		}
+		public TerminalNode RPAREN() { return getToken(JavaScriptParser.RPAREN, 0); }
+		public StatementContext statement() {
+			return getRuleContext(StatementContext.class,0);
+		}
+		public ForInitContext forInit() {
+			return getRuleContext(ForInitContext.class,0);
+		}
+		public List<ExpressionContext> expression() {
+			return getRuleContexts(ExpressionContext.class);
+		}
+		public ExpressionContext expression(int i) {
+			return getRuleContext(ExpressionContext.class,i);
+		}
+		public ClassicForStmtContext(LoopStmtContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterClassicForStmt(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitClassicForStmt(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class WhileStmtContext extends LoopStmtContext {
 		public TerminalNode WHILE() { return getToken(JavaScriptParser.WHILE, 0); }
 		public TerminalNode LPAREN() { return getToken(JavaScriptParser.LPAREN, 0); }
 		public ExpressionContext expression() {
@@ -1361,36 +1442,493 @@ public class JavaScriptParser extends Parser {
 		public StatementContext statement() {
 			return getRuleContext(StatementContext.class,0);
 		}
-		public LoopStmtContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_loopStmt; }
+		public WhileStmtContext(LoopStmtContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterLoopStmt(this);
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterWhileStmt(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitLoopStmt(this);
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitWhileStmt(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ForOfStmtContext extends LoopStmtContext {
+		public TerminalNode FOR() { return getToken(JavaScriptParser.FOR, 0); }
+		public TerminalNode LPAREN() { return getToken(JavaScriptParser.LPAREN, 0); }
+		public TerminalNode IDENTIFIER() { return getToken(JavaScriptParser.IDENTIFIER, 0); }
+		public TerminalNode OF() { return getToken(JavaScriptParser.OF, 0); }
+		public ExpressionContext expression() {
+			return getRuleContext(ExpressionContext.class,0);
+		}
+		public TerminalNode RPAREN() { return getToken(JavaScriptParser.RPAREN, 0); }
+		public StatementContext statement() {
+			return getRuleContext(StatementContext.class,0);
+		}
+		public VarKindContext varKind() {
+			return getRuleContext(VarKindContext.class,0);
+		}
+		public ForOfStmtContext(LoopStmtContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterForOfStmt(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitForOfStmt(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class DoWhileStmtContext extends LoopStmtContext {
+		public TerminalNode DO() { return getToken(JavaScriptParser.DO, 0); }
+		public StatementContext statement() {
+			return getRuleContext(StatementContext.class,0);
+		}
+		public TerminalNode WHILE() { return getToken(JavaScriptParser.WHILE, 0); }
+		public TerminalNode LPAREN() { return getToken(JavaScriptParser.LPAREN, 0); }
+		public ExpressionContext expression() {
+			return getRuleContext(ExpressionContext.class,0);
+		}
+		public TerminalNode RPAREN() { return getToken(JavaScriptParser.RPAREN, 0); }
+		public TerminalNode SEMI() { return getToken(JavaScriptParser.SEMI, 0); }
+		public DoWhileStmtContext(LoopStmtContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterDoWhileStmt(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitDoWhileStmt(this);
 		}
 	}
 
 	public final LoopStmtContext loopStmt() throws RecognitionException {
 		LoopStmtContext _localctx = new LoopStmtContext(_ctx, getState());
 		enterRule(_localctx, 16, RULE_loopStmt);
+		int _la;
 		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(153);
-			match(WHILE);
-			setState(154);
-			match(LPAREN);
-			setState(155);
-			expression(0);
-			setState(156);
-			match(RPAREN);
-			setState(157);
-			statement();
+			setState(217);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,15,_ctx) ) {
+			case 1:
+				_localctx = new WhileStmtContext(_localctx);
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(165);
+				match(WHILE);
+				setState(166);
+				match(LPAREN);
+				setState(167);
+				expression(0);
+				setState(168);
+				match(RPAREN);
+				setState(169);
+				statement();
+				}
+				break;
+			case 2:
+				_localctx = new DoWhileStmtContext(_localctx);
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(171);
+				match(DO);
+				setState(172);
+				statement();
+				setState(173);
+				match(WHILE);
+				setState(174);
+				match(LPAREN);
+				setState(175);
+				expression(0);
+				setState(176);
+				match(RPAREN);
+				setState(178);
+				_errHandler.sync(this);
+				switch ( getInterpreter().adaptivePredict(_input,9,_ctx) ) {
+				case 1:
+					{
+					setState(177);
+					match(SEMI);
+					}
+					break;
+				}
+				}
+				break;
+			case 3:
+				_localctx = new ClassicForStmtContext(_localctx);
+				enterOuterAlt(_localctx, 3);
+				{
+				setState(180);
+				match(FOR);
+				setState(181);
+				match(LPAREN);
+				setState(183);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640639516549648L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 704908295L) != 0)) {
+					{
+					setState(182);
+					forInit();
+					}
+				}
+
+				setState(185);
+				match(SEMI);
+				setState(187);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640072580866064L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 704908295L) != 0)) {
+					{
+					setState(186);
+					expression(0);
+					}
+				}
+
+				setState(189);
+				match(SEMI);
+				setState(191);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640072580866064L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 704908295L) != 0)) {
+					{
+					setState(190);
+					expression(0);
+					}
+				}
+
+				setState(193);
+				match(RPAREN);
+				setState(194);
+				statement();
+				}
+				break;
+			case 4:
+				_localctx = new ForInStmtContext(_localctx);
+				enterOuterAlt(_localctx, 4);
+				{
+				setState(195);
+				match(FOR);
+				setState(196);
+				match(LPAREN);
+				setState(198);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 566935683584L) != 0)) {
+					{
+					setState(197);
+					varKind();
+					}
+				}
+
+				setState(200);
+				match(IDENTIFIER);
+				setState(201);
+				match(IN);
+				setState(202);
+				expression(0);
+				setState(203);
+				match(RPAREN);
+				setState(204);
+				statement();
+				}
+				break;
+			case 5:
+				_localctx = new ForOfStmtContext(_localctx);
+				enterOuterAlt(_localctx, 5);
+				{
+				setState(206);
+				match(FOR);
+				setState(207);
+				match(LPAREN);
+				setState(209);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 566935683584L) != 0)) {
+					{
+					setState(208);
+					varKind();
+					}
+				}
+
+				setState(211);
+				match(IDENTIFIER);
+				setState(212);
+				match(OF);
+				setState(213);
+				expression(0);
+				setState(214);
+				match(RPAREN);
+				setState(215);
+				statement();
+				}
+				break;
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class ForInitContext extends ParserRuleContext {
+		public ForInitContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_forInit; }
+	 
+		public ForInitContext() { }
+		public void copyFrom(ForInitContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ForExprInitContext extends ForInitContext {
+		public ExpressionContext expression() {
+			return getRuleContext(ExpressionContext.class,0);
+		}
+		public ForExprInitContext(ForInitContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterForExprInit(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitForExprInit(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ForVarDeclInitContext extends ForInitContext {
+		public VarKindContext varKind() {
+			return getRuleContext(VarKindContext.class,0);
+		}
+		public List<TerminalNode> IDENTIFIER() { return getTokens(JavaScriptParser.IDENTIFIER); }
+		public TerminalNode IDENTIFIER(int i) {
+			return getToken(JavaScriptParser.IDENTIFIER, i);
+		}
+		public List<TerminalNode> ASSIGN() { return getTokens(JavaScriptParser.ASSIGN); }
+		public TerminalNode ASSIGN(int i) {
+			return getToken(JavaScriptParser.ASSIGN, i);
+		}
+		public List<ExpressionContext> expression() {
+			return getRuleContexts(ExpressionContext.class);
+		}
+		public ExpressionContext expression(int i) {
+			return getRuleContext(ExpressionContext.class,i);
+		}
+		public List<TerminalNode> COMMA() { return getTokens(JavaScriptParser.COMMA); }
+		public TerminalNode COMMA(int i) {
+			return getToken(JavaScriptParser.COMMA, i);
+		}
+		public ForVarDeclInitContext(ForInitContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterForVarDeclInit(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitForVarDeclInit(this);
+		}
+	}
+
+	public final ForInitContext forInit() throws RecognitionException {
+		ForInitContext _localctx = new ForInitContext(_ctx, getState());
+		enterRule(_localctx, 18, RULE_forInit);
+		int _la;
+		try {
+			setState(237);
+			_errHandler.sync(this);
+			switch (_input.LA(1)) {
+			case CONST:
+			case VAR:
+			case LET:
+				_localctx = new ForVarDeclInitContext(_localctx);
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(219);
+				varKind();
+				setState(220);
+				match(IDENTIFIER);
+				setState(223);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				if (_la==ASSIGN) {
+					{
+					setState(221);
+					match(ASSIGN);
+					setState(222);
+					expression(0);
+					}
+				}
+
+				setState(233);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				while (_la==COMMA) {
+					{
+					{
+					setState(225);
+					match(COMMA);
+					setState(226);
+					match(IDENTIFIER);
+					setState(229);
+					_errHandler.sync(this);
+					_la = _input.LA(1);
+					if (_la==ASSIGN) {
+						{
+						setState(227);
+						match(ASSIGN);
+						setState(228);
+						expression(0);
+						}
+					}
+
+					}
+					}
+					setState(235);
+					_errHandler.sync(this);
+					_la = _input.LA(1);
+				}
+				}
+				break;
+			case AWAIT:
+			case DELETE:
+			case FUNCTION:
+			case TYPEOF:
+			case VOID:
+			case NULL_LITERAL:
+			case UNDEFINED:
+			case TRUE:
+			case FALSE:
+			case HEX_NUMBER:
+			case OCTAL_NUMBER:
+			case BINARY_NUMBER:
+			case FLOAT:
+			case INTEGER:
+			case STRING:
+			case TEMPLATE_START:
+			case IDENTIFIER:
+			case NOT:
+			case INCREMENT:
+			case DECREMENT:
+			case PLUS:
+			case MINUS:
+			case BIT_NOT:
+			case LPAREN:
+			case LBRACE:
+			case LBRACK:
+				_localctx = new ForExprInitContext(_localctx);
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(236);
+				expression(0);
+				}
+				break;
+			default:
+				throw new NoViableAltException(this);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class VarKindContext extends ParserRuleContext {
+		public VarKindContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_varKind; }
+	 
+		public VarKindContext() { }
+		public void copyFrom(VarKindContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ConstKeywordContext extends VarKindContext {
+		public TerminalNode CONST() { return getToken(JavaScriptParser.CONST, 0); }
+		public ConstKeywordContext(VarKindContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterConstKeyword(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitConstKeyword(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class LetKeywordContext extends VarKindContext {
+		public TerminalNode LET() { return getToken(JavaScriptParser.LET, 0); }
+		public LetKeywordContext(VarKindContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterLetKeyword(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitLetKeyword(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class VarKeywordContext extends VarKindContext {
+		public TerminalNode VAR() { return getToken(JavaScriptParser.VAR, 0); }
+		public VarKeywordContext(VarKindContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterVarKeyword(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitVarKeyword(this);
+		}
+	}
+
+	public final VarKindContext varKind() throws RecognitionException {
+		VarKindContext _localctx = new VarKindContext(_ctx, getState());
+		enterRule(_localctx, 20, RULE_varKind);
+		try {
+			setState(242);
+			_errHandler.sync(this);
+			switch (_input.LA(1)) {
+			case VAR:
+				_localctx = new VarKeywordContext(_localctx);
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(239);
+				match(VAR);
+				}
+				break;
+			case LET:
+				_localctx = new LetKeywordContext(_localctx);
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(240);
+				match(LET);
+				}
+				break;
+			case CONST:
+				_localctx = new ConstKeywordContext(_localctx);
+				enterOuterAlt(_localctx, 3);
+				{
+				setState(241);
+				match(CONST);
+				}
+				break;
+			default:
+				throw new NoViableAltException(this);
 			}
 		}
 		catch (RecognitionException re) {
@@ -1406,6 +1944,18 @@ public class JavaScriptParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class SwitchStmtContext extends ParserRuleContext {
+		public SwitchStmtContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_switchStmt; }
+	 
+		public SwitchStmtContext() { }
+		public void copyFrom(SwitchStmtContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class SwitchBlockStmtContext extends SwitchStmtContext {
 		public TerminalNode SWITCH() { return getToken(JavaScriptParser.SWITCH, 0); }
 		public TerminalNode LPAREN() { return getToken(JavaScriptParser.LPAREN, 0); }
 		public ExpressionContext expression() {
@@ -1414,37 +1964,69 @@ public class JavaScriptParser extends Parser {
 		public TerminalNode RPAREN() { return getToken(JavaScriptParser.RPAREN, 0); }
 		public TerminalNode LBRACE() { return getToken(JavaScriptParser.LBRACE, 0); }
 		public TerminalNode RBRACE() { return getToken(JavaScriptParser.RBRACE, 0); }
-		public SwitchStmtContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
+		public List<SwitchCaseContext> switchCase() {
+			return getRuleContexts(SwitchCaseContext.class);
 		}
-		@Override public int getRuleIndex() { return RULE_switchStmt; }
+		public SwitchCaseContext switchCase(int i) {
+			return getRuleContext(SwitchCaseContext.class,i);
+		}
+		public DefaultClauseContext defaultClause() {
+			return getRuleContext(DefaultClauseContext.class,0);
+		}
+		public SwitchBlockStmtContext(SwitchStmtContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterSwitchStmt(this);
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterSwitchBlockStmt(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitSwitchStmt(this);
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitSwitchBlockStmt(this);
 		}
 	}
 
 	public final SwitchStmtContext switchStmt() throws RecognitionException {
 		SwitchStmtContext _localctx = new SwitchStmtContext(_ctx, getState());
-		enterRule(_localctx, 18, RULE_switchStmt);
+		enterRule(_localctx, 22, RULE_switchStmt);
+		int _la;
 		try {
+			_localctx = new SwitchBlockStmtContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(159);
+			setState(244);
 			match(SWITCH);
-			setState(160);
+			setState(245);
 			match(LPAREN);
-			setState(161);
+			setState(246);
 			expression(0);
-			setState(162);
+			setState(247);
 			match(RPAREN);
-			setState(163);
+			setState(248);
 			match(LBRACE);
-			setState(164);
+			setState(252);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			while (_la==CASE) {
+				{
+				{
+				setState(249);
+				switchCase();
+				}
+				}
+				setState(254);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+			}
+			setState(256);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==DEFAULT) {
+				{
+				setState(255);
+				defaultClause();
+				}
+			}
+
+			setState(258);
 			match(RBRACE);
 			}
 		}
@@ -1460,51 +2042,344 @@ public class JavaScriptParser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
+	public static class SwitchCaseContext extends ParserRuleContext {
+		public SwitchCaseContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_switchCase; }
+	 
+		public SwitchCaseContext() { }
+		public void copyFrom(SwitchCaseContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class SwitchCaseClauseContext extends SwitchCaseContext {
+		public TerminalNode CASE() { return getToken(JavaScriptParser.CASE, 0); }
+		public ExpressionContext expression() {
+			return getRuleContext(ExpressionContext.class,0);
+		}
+		public TerminalNode COLON() { return getToken(JavaScriptParser.COLON, 0); }
+		public List<StatementContext> statement() {
+			return getRuleContexts(StatementContext.class);
+		}
+		public StatementContext statement(int i) {
+			return getRuleContext(StatementContext.class,i);
+		}
+		public SwitchCaseClauseContext(SwitchCaseContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterSwitchCaseClause(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitSwitchCaseClause(this);
+		}
+	}
+
+	public final SwitchCaseContext switchCase() throws RecognitionException {
+		SwitchCaseContext _localctx = new SwitchCaseContext(_ctx, getState());
+		enterRule(_localctx, 24, RULE_switchCase);
+		int _la;
+		try {
+			_localctx = new SwitchCaseClauseContext(_localctx);
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(260);
+			match(CASE);
+			setState(261);
+			expression(0);
+			setState(262);
+			match(COLON);
+			setState(266);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640713204720144L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 707005447L) != 0)) {
+				{
+				{
+				setState(263);
+				statement();
+				}
+				}
+				setState(268);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+			}
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class DefaultClauseContext extends ParserRuleContext {
+		public DefaultClauseContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_defaultClause; }
+	 
+		public DefaultClauseContext() { }
+		public void copyFrom(DefaultClauseContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class DefaultCaseClauseContext extends DefaultClauseContext {
+		public TerminalNode DEFAULT() { return getToken(JavaScriptParser.DEFAULT, 0); }
+		public TerminalNode COLON() { return getToken(JavaScriptParser.COLON, 0); }
+		public List<StatementContext> statement() {
+			return getRuleContexts(StatementContext.class);
+		}
+		public StatementContext statement(int i) {
+			return getRuleContext(StatementContext.class,i);
+		}
+		public DefaultCaseClauseContext(DefaultClauseContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterDefaultCaseClause(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitDefaultCaseClause(this);
+		}
+	}
+
+	public final DefaultClauseContext defaultClause() throws RecognitionException {
+		DefaultClauseContext _localctx = new DefaultClauseContext(_ctx, getState());
+		enterRule(_localctx, 26, RULE_defaultClause);
+		int _la;
+		try {
+			_localctx = new DefaultCaseClauseContext(_localctx);
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(269);
+			match(DEFAULT);
+			setState(270);
+			match(COLON);
+			setState(274);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640713204720144L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 707005447L) != 0)) {
+				{
+				{
+				setState(271);
+				statement();
+				}
+				}
+				setState(276);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+			}
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
 	public static class TryStmtContext extends ParserRuleContext {
-		public TerminalNode TRY() { return getToken(JavaScriptParser.TRY, 0); }
-		public List<BlockContext> block() {
-			return getRuleContexts(BlockContext.class);
-		}
-		public BlockContext block(int i) {
-			return getRuleContext(BlockContext.class,i);
-		}
-		public TerminalNode CATCH() { return getToken(JavaScriptParser.CATCH, 0); }
-		public TerminalNode LPAREN() { return getToken(JavaScriptParser.LPAREN, 0); }
-		public TerminalNode IDENTIFIER() { return getToken(JavaScriptParser.IDENTIFIER, 0); }
-		public TerminalNode RPAREN() { return getToken(JavaScriptParser.RPAREN, 0); }
 		public TryStmtContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_tryStmt; }
+	 
+		public TryStmtContext() { }
+		public void copyFrom(TryStmtContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class TryCatchStmtContext extends TryStmtContext {
+		public TerminalNode TRY() { return getToken(JavaScriptParser.TRY, 0); }
+		public BlockContext block() {
+			return getRuleContext(BlockContext.class,0);
+		}
+		public CatchClauseContext catchClause() {
+			return getRuleContext(CatchClauseContext.class,0);
+		}
+		public FinallyClauseContext finallyClause() {
+			return getRuleContext(FinallyClauseContext.class,0);
+		}
+		public TryCatchStmtContext(TryStmtContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterTryStmt(this);
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterTryCatchStmt(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitTryStmt(this);
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitTryCatchStmt(this);
 		}
 	}
 
 	public final TryStmtContext tryStmt() throws RecognitionException {
 		TryStmtContext _localctx = new TryStmtContext(_ctx, getState());
-		enterRule(_localctx, 20, RULE_tryStmt);
+		enterRule(_localctx, 28, RULE_tryStmt);
+		int _la;
 		try {
+			_localctx = new TryCatchStmtContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(166);
+			setState(277);
 			match(TRY);
-			setState(167);
+			setState(278);
 			block();
-			setState(168);
+			setState(280);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==CATCH) {
+				{
+				setState(279);
+				catchClause();
+				}
+			}
+
+			setState(283);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==FINALLY) {
+				{
+				setState(282);
+				finallyClause();
+				}
+			}
+
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class CatchClauseContext extends ParserRuleContext {
+		public CatchClauseContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_catchClause; }
+	 
+		public CatchClauseContext() { }
+		public void copyFrom(CatchClauseContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class CatchClauseBlockContext extends CatchClauseContext {
+		public TerminalNode CATCH() { return getToken(JavaScriptParser.CATCH, 0); }
+		public BlockContext block() {
+			return getRuleContext(BlockContext.class,0);
+		}
+		public TerminalNode LPAREN() { return getToken(JavaScriptParser.LPAREN, 0); }
+		public TerminalNode IDENTIFIER() { return getToken(JavaScriptParser.IDENTIFIER, 0); }
+		public TerminalNode RPAREN() { return getToken(JavaScriptParser.RPAREN, 0); }
+		public CatchClauseBlockContext(CatchClauseContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterCatchClauseBlock(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitCatchClauseBlock(this);
+		}
+	}
+
+	public final CatchClauseContext catchClause() throws RecognitionException {
+		CatchClauseContext _localctx = new CatchClauseContext(_ctx, getState());
+		enterRule(_localctx, 30, RULE_catchClause);
+		int _la;
+		try {
+			_localctx = new CatchClauseBlockContext(_localctx);
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(285);
 			match(CATCH);
-			setState(169);
-			match(LPAREN);
-			setState(170);
-			match(IDENTIFIER);
-			setState(171);
-			match(RPAREN);
-			setState(172);
+			setState(289);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==LPAREN) {
+				{
+				setState(286);
+				match(LPAREN);
+				setState(287);
+				match(IDENTIFIER);
+				setState(288);
+				match(RPAREN);
+				}
+			}
+
+			setState(291);
+			block();
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class FinallyClauseContext extends ParserRuleContext {
+		public FinallyClauseContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_finallyClause; }
+	 
+		public FinallyClauseContext() { }
+		public void copyFrom(FinallyClauseContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class FinallyClauseBlockContext extends FinallyClauseContext {
+		public TerminalNode FINALLY() { return getToken(JavaScriptParser.FINALLY, 0); }
+		public BlockContext block() {
+			return getRuleContext(BlockContext.class,0);
+		}
+		public FinallyClauseBlockContext(FinallyClauseContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).enterFinallyClauseBlock(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof JavaScriptParserListener ) ((JavaScriptParserListener)listener).exitFinallyClauseBlock(this);
+		}
+	}
+
+	public final FinallyClauseContext finallyClause() throws RecognitionException {
+		FinallyClauseContext _localctx = new FinallyClauseContext(_ctx, getState());
+		enterRule(_localctx, 32, RULE_finallyClause);
+		try {
+			_localctx = new FinallyClauseBlockContext(_localctx);
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(293);
+			match(FINALLY);
+			setState(294);
 			block();
 			}
 		}
@@ -1576,56 +2451,56 @@ public class JavaScriptParser extends Parser {
 
 	public final AccessExprContext accessExpr() throws RecognitionException {
 		AccessExprContext _localctx = new AccessExprContext(_ctx, getState());
-		enterRule(_localctx, 22, RULE_accessExpr);
+		enterRule(_localctx, 34, RULE_accessExpr);
 		int _la;
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(174);
+			setState(296);
 			primaryExpr();
-			setState(188);
+			setState(310);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,11,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,30,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					{
-					setState(186);
+					setState(308);
 					_errHandler.sync(this);
 					switch (_input.LA(1)) {
 					case DOT:
 						{
-						setState(175);
+						setState(297);
 						match(DOT);
-						setState(176);
+						setState(298);
 						match(IDENTIFIER);
 						}
 						break;
 					case LBRACK:
 						{
-						setState(177);
+						setState(299);
 						match(LBRACK);
-						setState(178);
+						setState(300);
 						expression(0);
-						setState(179);
+						setState(301);
 						match(RBRACK);
 						}
 						break;
 					case LPAREN:
 						{
-						setState(181);
+						setState(303);
 						match(LPAREN);
-						setState(183);
+						setState(305);
 						_errHandler.sync(this);
 						_la = _input.LA(1);
 						if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640072580866064L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 704908295L) != 0)) {
 							{
-							setState(182);
+							setState(304);
 							argList();
 							}
 						}
 
-						setState(185);
+						setState(307);
 						match(RPAREN);
 						}
 						break;
@@ -1634,9 +2509,9 @@ public class JavaScriptParser extends Parser {
 					}
 					} 
 				}
-				setState(190);
+				setState(312);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,11,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,30,_ctx);
 			}
 			}
 		}
@@ -1679,26 +2554,26 @@ public class JavaScriptParser extends Parser {
 
 	public final ArgListContext argList() throws RecognitionException {
 		ArgListContext _localctx = new ArgListContext(_ctx, getState());
-		enterRule(_localctx, 24, RULE_argList);
+		enterRule(_localctx, 36, RULE_argList);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(191);
+			setState(313);
 			expression(0);
-			setState(196);
+			setState(318);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==COMMA) {
 				{
 				{
-				setState(192);
+				setState(314);
 				match(COMMA);
-				setState(193);
+				setState(315);
 				expression(0);
 				}
 				}
-				setState(198);
+				setState(320);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
@@ -1866,21 +2741,21 @@ public class JavaScriptParser extends Parser {
 
 	public final PrimaryExprContext primaryExpr() throws RecognitionException {
 		PrimaryExprContext _localctx = new PrimaryExprContext(_ctx, getState());
-		enterRule(_localctx, 26, RULE_primaryExpr);
+		enterRule(_localctx, 38, RULE_primaryExpr);
 		int _la;
 		try {
-			setState(211);
+			setState(333);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,13,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,32,_ctx) ) {
 			case 1:
 				_localctx = new ParenExprContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(199);
+				setState(321);
 				match(LPAREN);
-				setState(200);
+				setState(322);
 				expression(0);
-				setState(201);
+				setState(323);
 				match(RPAREN);
 				}
 				break;
@@ -1888,7 +2763,7 @@ public class JavaScriptParser extends Parser {
 				_localctx = new FuncExprWrapperContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(203);
+				setState(325);
 				functionExpr();
 				}
 				break;
@@ -1896,7 +2771,7 @@ public class JavaScriptParser extends Parser {
 				_localctx = new ArrayExprContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(204);
+				setState(326);
 				arrayLiteral();
 				}
 				break;
@@ -1904,7 +2779,7 @@ public class JavaScriptParser extends Parser {
 				_localctx = new ObjectExprContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(205);
+				setState(327);
 				objectLiteral();
 				}
 				break;
@@ -1912,7 +2787,7 @@ public class JavaScriptParser extends Parser {
 				_localctx = new TemplateExprContext(_localctx);
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(206);
+				setState(328);
 				templateLiteral();
 				}
 				break;
@@ -1920,7 +2795,7 @@ public class JavaScriptParser extends Parser {
 				_localctx = new IdExprContext(_localctx);
 				enterOuterAlt(_localctx, 6);
 				{
-				setState(207);
+				setState(329);
 				match(IDENTIFIER);
 				}
 				break;
@@ -1928,7 +2803,7 @@ public class JavaScriptParser extends Parser {
 				_localctx = new NumberExprContext(_localctx);
 				enterOuterAlt(_localctx, 7);
 				{
-				setState(208);
+				setState(330);
 				_la = _input.LA(1);
 				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 139611588448485376L) != 0)) ) {
 				_errHandler.recoverInline(this);
@@ -1944,7 +2819,7 @@ public class JavaScriptParser extends Parser {
 				_localctx = new StringExprContext(_localctx);
 				enterOuterAlt(_localctx, 8);
 				{
-				setState(209);
+				setState(331);
 				match(STRING);
 				}
 				break;
@@ -1952,7 +2827,7 @@ public class JavaScriptParser extends Parser {
 				_localctx = new LiteralExprContext(_localctx);
 				enterOuterAlt(_localctx, 9);
 				{
-				setState(210);
+				setState(332);
 				_la = _input.LA(1);
 				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 4222124650659840L) != 0)) ) {
 				_errHandler.recoverInline(this);
@@ -2007,40 +2882,40 @@ public class JavaScriptParser extends Parser {
 
 	public final ArrayLiteralContext arrayLiteral() throws RecognitionException {
 		ArrayLiteralContext _localctx = new ArrayLiteralContext(_ctx, getState());
-		enterRule(_localctx, 28, RULE_arrayLiteral);
+		enterRule(_localctx, 40, RULE_arrayLiteral);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(213);
+			setState(335);
 			match(LBRACK);
-			setState(222);
+			setState(344);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 1152640072580866064L) != 0) || ((((_la - 75)) & ~0x3f) == 0 && ((1L << (_la - 75)) & 704908295L) != 0)) {
 				{
-				setState(214);
+				setState(336);
 				expression(0);
-				setState(219);
+				setState(341);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				while (_la==COMMA) {
 					{
 					{
-					setState(215);
+					setState(337);
 					match(COMMA);
-					setState(216);
+					setState(338);
 					expression(0);
 					}
 					}
-					setState(221);
+					setState(343);
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				}
 				}
 			}
 
-			setState(224);
+			setState(346);
 			match(RBRACK);
 			}
 		}
@@ -2093,48 +2968,48 @@ public class JavaScriptParser extends Parser {
 
 	public final ObjectLiteralContext objectLiteral() throws RecognitionException {
 		ObjectLiteralContext _localctx = new ObjectLiteralContext(_ctx, getState());
-		enterRule(_localctx, 30, RULE_objectLiteral);
+		enterRule(_localctx, 42, RULE_objectLiteral);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(226);
+			setState(348);
 			match(LBRACE);
-			setState(239);
+			setState(361);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==IDENTIFIER) {
 				{
-				setState(227);
+				setState(349);
 				match(IDENTIFIER);
-				setState(228);
+				setState(350);
 				match(COLON);
-				setState(229);
+				setState(351);
 				expression(0);
-				setState(236);
+				setState(358);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				while (_la==COMMA) {
 					{
 					{
-					setState(230);
+					setState(352);
 					match(COMMA);
-					setState(231);
+					setState(353);
 					match(IDENTIFIER);
-					setState(232);
+					setState(354);
 					match(COLON);
-					setState(233);
+					setState(355);
 					expression(0);
 					}
 					}
-					setState(238);
+					setState(360);
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				}
 				}
 			}
 
-			setState(241);
+			setState(363);
 			match(RBRACE);
 			}
 		}
@@ -2177,20 +3052,20 @@ public class JavaScriptParser extends Parser {
 
 	public final TemplateLiteralContext templateLiteral() throws RecognitionException {
 		TemplateLiteralContext _localctx = new TemplateLiteralContext(_ctx, getState());
-		enterRule(_localctx, 32, RULE_templateLiteral);
+		enterRule(_localctx, 44, RULE_templateLiteral);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(243);
+			setState(365);
 			match(TEMPLATE_START);
-			setState(247);
+			setState(369);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==TEMPLATE_INTERP || _la==TEMPLATE_CHARS) {
 				{
 				{
-				setState(244);
+				setState(366);
 				_la = _input.LA(1);
 				if ( !(_la==TEMPLATE_INTERP || _la==TEMPLATE_CHARS) ) {
 				_errHandler.recoverInline(this);
@@ -2202,11 +3077,11 @@ public class JavaScriptParser extends Parser {
 				}
 				}
 				}
-				setState(249);
+				setState(371);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(250);
+			setState(372);
 			match(TEMPLATE_END);
 			}
 		}
@@ -2249,30 +3124,30 @@ public class JavaScriptParser extends Parser {
 
 	public final FunctionDeclContext functionDecl() throws RecognitionException {
 		FunctionDeclContext _localctx = new FunctionDeclContext(_ctx, getState());
-		enterRule(_localctx, 34, RULE_functionDecl);
+		enterRule(_localctx, 46, RULE_functionDecl);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(252);
+			setState(374);
 			match(FUNCTION);
-			setState(253);
+			setState(375);
 			match(IDENTIFIER);
-			setState(254);
+			setState(376);
 			match(LPAREN);
-			setState(256);
+			setState(378);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==IDENTIFIER) {
 				{
-				setState(255);
+				setState(377);
 				paramList();
 				}
 			}
 
-			setState(258);
+			setState(380);
 			match(RPAREN);
-			setState(259);
+			setState(381);
 			block();
 			}
 		}
@@ -2341,43 +3216,43 @@ public class JavaScriptParser extends Parser {
 
 	public final FunctionExprContext functionExpr() throws RecognitionException {
 		FunctionExprContext _localctx = new FunctionExprContext(_ctx, getState());
-		enterRule(_localctx, 36, RULE_functionExpr);
+		enterRule(_localctx, 48, RULE_functionExpr);
 		int _la;
 		try {
-			setState(274);
+			setState(396);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case FUNCTION:
 				_localctx = new NormalFuncExprContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(261);
+				setState(383);
 				match(FUNCTION);
-				setState(263);
+				setState(385);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==IDENTIFIER) {
 					{
-					setState(262);
+					setState(384);
 					match(IDENTIFIER);
 					}
 				}
 
-				setState(265);
+				setState(387);
 				match(LPAREN);
-				setState(267);
+				setState(389);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==IDENTIFIER) {
 					{
-					setState(266);
+					setState(388);
 					paramList();
 					}
 				}
 
-				setState(269);
+				setState(391);
 				match(RPAREN);
-				setState(270);
+				setState(392);
 				block();
 				}
 				break;
@@ -2385,11 +3260,11 @@ public class JavaScriptParser extends Parser {
 				_localctx = new ArrowFuncSimpleContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(271);
+				setState(393);
 				match(IDENTIFIER);
-				setState(272);
+				setState(394);
 				match(ARROW);
-				setState(273);
+				setState(395);
 				expression(0);
 				}
 				break;
@@ -2434,26 +3309,26 @@ public class JavaScriptParser extends Parser {
 
 	public final ParamListContext paramList() throws RecognitionException {
 		ParamListContext _localctx = new ParamListContext(_ctx, getState());
-		enterRule(_localctx, 38, RULE_paramList);
+		enterRule(_localctx, 50, RULE_paramList);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(276);
+			setState(398);
 			match(IDENTIFIER);
-			setState(281);
+			setState(403);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==COMMA) {
 				{
 				{
-				setState(277);
+				setState(399);
 				match(COMMA);
-				setState(278);
+				setState(400);
 				match(IDENTIFIER);
 				}
 				}
-				setState(283);
+				setState(405);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
@@ -2514,21 +3389,23 @@ public class JavaScriptParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001o\u011d\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
+		"\u0004\u0001o\u0197\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
 		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002"+
 		"\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002"+
 		"\b\u0007\b\u0002\t\u0007\t\u0002\n\u0007\n\u0002\u000b\u0007\u000b\u0002"+
 		"\f\u0007\f\u0002\r\u0007\r\u0002\u000e\u0007\u000e\u0002\u000f\u0007\u000f"+
 		"\u0002\u0010\u0007\u0010\u0002\u0011\u0007\u0011\u0002\u0012\u0007\u0012"+
-		"\u0002\u0013\u0007\u0013\u0001\u0000\u0005\u0000*\b\u0000\n\u0000\f\u0000"+
-		"-\t\u0000\u0001\u0000\u0001\u0000\u0001\u0001\u0001\u0001\u0001\u0001"+
+		"\u0002\u0013\u0007\u0013\u0002\u0014\u0007\u0014\u0002\u0015\u0007\u0015"+
+		"\u0002\u0016\u0007\u0016\u0002\u0017\u0007\u0017\u0002\u0018\u0007\u0018"+
+		"\u0002\u0019\u0007\u0019\u0001\u0000\u0005\u00006\b\u0000\n\u0000\f\u0000"+
+		"9\t\u0000\u0001\u0000\u0001\u0000\u0001\u0001\u0001\u0001\u0001\u0001"+
 		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
-		"\u0001\u0001\u0003\u0001;\b\u0001\u0001\u0002\u0001\u0002\u0005\u0002"+
-		"?\b\u0002\n\u0002\f\u0002B\t\u0002\u0001\u0002\u0001\u0002\u0001\u0003"+
-		"\u0001\u0003\u0001\u0003\u0001\u0003\u0003\u0003J\b\u0003\u0001\u0003"+
-		"\u0001\u0003\u0001\u0004\u0001\u0004\u0003\u0004P\b\u0004\u0001\u0004"+
+		"\u0001\u0001\u0003\u0001G\b\u0001\u0001\u0002\u0001\u0002\u0005\u0002"+
+		"K\b\u0002\n\u0002\f\u0002N\t\u0002\u0001\u0002\u0001\u0002\u0001\u0003"+
+		"\u0001\u0003\u0001\u0003\u0001\u0003\u0003\u0003V\b\u0003\u0001\u0003"+
+		"\u0001\u0003\u0001\u0004\u0001\u0004\u0003\u0004\\\b\u0004\u0001\u0004"+
 		"\u0001\u0004\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0006\u0001\u0006"+
-		"\u0001\u0006\u0001\u0006\u0003\u0006[\b\u0006\u0001\u0006\u0001\u0006"+
+		"\u0001\u0006\u0001\u0006\u0003\u0006g\b\u0006\u0001\u0006\u0001\u0006"+
 		"\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006"+
 		"\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006"+
 		"\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006"+
@@ -2536,171 +3413,255 @@ public class JavaScriptParser extends Parser {
 		"\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006"+
 		"\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006"+
 		"\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006"+
-		"\u0001\u0006\u0001\u0006\u0001\u0006\u0005\u0006\u008c\b\u0006\n\u0006"+
-		"\f\u0006\u008f\t\u0006\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007"+
-		"\u0001\u0007\u0001\u0007\u0001\u0007\u0003\u0007\u0098\b\u0007\u0001\b"+
-		"\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\t\u0001\t\u0001\t\u0001"+
-		"\t\u0001\t\u0001\t\u0001\t\u0001\n\u0001\n\u0001\n\u0001\n\u0001\n\u0001"+
-		"\n\u0001\n\u0001\n\u0001\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0001"+
-		"\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0003\u000b\u00b8"+
-		"\b\u000b\u0001\u000b\u0005\u000b\u00bb\b\u000b\n\u000b\f\u000b\u00be\t"+
-		"\u000b\u0001\f\u0001\f\u0001\f\u0005\f\u00c3\b\f\n\f\f\f\u00c6\t\f\u0001"+
-		"\r\u0001\r\u0001\r\u0001\r\u0001\r\u0001\r\u0001\r\u0001\r\u0001\r\u0001"+
-		"\r\u0001\r\u0001\r\u0003\r\u00d4\b\r\u0001\u000e\u0001\u000e\u0001\u000e"+
-		"\u0001\u000e\u0005\u000e\u00da\b\u000e\n\u000e\f\u000e\u00dd\t\u000e\u0003"+
-		"\u000e\u00df\b\u000e\u0001\u000e\u0001\u000e\u0001\u000f\u0001\u000f\u0001"+
-		"\u000f\u0001\u000f\u0001\u000f\u0001\u000f\u0001\u000f\u0001\u000f\u0005"+
-		"\u000f\u00eb\b\u000f\n\u000f\f\u000f\u00ee\t\u000f\u0003\u000f\u00f0\b"+
-		"\u000f\u0001\u000f\u0001\u000f\u0001\u0010\u0001\u0010\u0005\u0010\u00f6"+
-		"\b\u0010\n\u0010\f\u0010\u00f9\t\u0010\u0001\u0010\u0001\u0010\u0001\u0011"+
-		"\u0001\u0011\u0001\u0011\u0001\u0011\u0003\u0011\u0101\b\u0011\u0001\u0011"+
-		"\u0001\u0011\u0001\u0011\u0001\u0012\u0001\u0012\u0003\u0012\u0108\b\u0012"+
-		"\u0001\u0012\u0001\u0012\u0003\u0012\u010c\b\u0012\u0001\u0012\u0001\u0012"+
-		"\u0001\u0012\u0001\u0012\u0001\u0012\u0003\u0012\u0113\b\u0012\u0001\u0013"+
-		"\u0001\u0013\u0001\u0013\u0005\u0013\u0118\b\u0013\n\u0013\f\u0013\u011b"+
-		"\t\u0013\u0001\u0013\u0000\u0001\f\u0014\u0000\u0002\u0004\u0006\b\n\f"+
-		"\u000e\u0010\u0012\u0014\u0016\u0018\u001a\u001c\u001e \"$&\u0000\f\u0003"+
-		"\u0000\t\t\"\"\'\'\u0007\u0000\u0004\u0004\r\r!!##KMUV]]\u0001\u0000W"+
-		"Y\u0001\u0000UV\u0001\u0000CE\u0004\u0000\u0017\u0017\u0019\u0019ABFG"+
-		"\u0001\u0000=@\u0001\u0000OT\u0001\u0000LM\u0001\u000048\u0001\u00000"+
-		"3\u0001\u0000no\u013d\u0000+\u0001\u0000\u0000\u0000\u0002:\u0001\u0000"+
-		"\u0000\u0000\u0004<\u0001\u0000\u0000\u0000\u0006E\u0001\u0000\u0000\u0000"+
-		"\bM\u0001\u0000\u0000\u0000\nS\u0001\u0000\u0000\u0000\fZ\u0001\u0000"+
-		"\u0000\u0000\u000e\u0090\u0001\u0000\u0000\u0000\u0010\u0099\u0001\u0000"+
-		"\u0000\u0000\u0012\u009f\u0001\u0000\u0000\u0000\u0014\u00a6\u0001\u0000"+
-		"\u0000\u0000\u0016\u00ae\u0001\u0000\u0000\u0000\u0018\u00bf\u0001\u0000"+
-		"\u0000\u0000\u001a\u00d3\u0001\u0000\u0000\u0000\u001c\u00d5\u0001\u0000"+
-		"\u0000\u0000\u001e\u00e2\u0001\u0000\u0000\u0000 \u00f3\u0001\u0000\u0000"+
-		"\u0000\"\u00fc\u0001\u0000\u0000\u0000$\u0112\u0001\u0000\u0000\u0000"+
-		"&\u0114\u0001\u0000\u0000\u0000(*\u0003\u0002\u0001\u0000)(\u0001\u0000"+
-		"\u0000\u0000*-\u0001\u0000\u0000\u0000+)\u0001\u0000\u0000\u0000+,\u0001"+
-		"\u0000\u0000\u0000,.\u0001\u0000\u0000\u0000-+\u0001\u0000\u0000\u0000"+
-		"./\u0005\u0000\u0000\u0001/\u0001\u0001\u0000\u0000\u00000;\u0003\u0004"+
-		"\u0002\u00001;\u0003\u0006\u0003\u00002;\u0003\b\u0004\u00003;\u0003\u000e"+
-		"\u0007\u00004;\u0003\u0010\b\u00005;\u0003\u0012\t\u00006;\u0003\u0014"+
-		"\n\u00007;\u0003\"\u0011\u00008;\u0003\n\u0005\u00009;\u0005`\u0000\u0000"+
-		":0\u0001\u0000\u0000\u0000:1\u0001\u0000\u0000\u0000:2\u0001\u0000\u0000"+
-		"\u0000:3\u0001\u0000\u0000\u0000:4\u0001\u0000\u0000\u0000:5\u0001\u0000"+
-		"\u0000\u0000:6\u0001\u0000\u0000\u0000:7\u0001\u0000\u0000\u0000:8\u0001"+
-		"\u0000\u0000\u0000:9\u0001\u0000\u0000\u0000;\u0003\u0001\u0000\u0000"+
-		"\u0000<@\u0005f\u0000\u0000=?\u0003\u0002\u0001\u0000>=\u0001\u0000\u0000"+
-		"\u0000?B\u0001\u0000\u0000\u0000@>\u0001\u0000\u0000\u0000@A\u0001\u0000"+
-		"\u0000\u0000AC\u0001\u0000\u0000\u0000B@\u0001\u0000\u0000\u0000CD\u0005"+
-		"g\u0000\u0000D\u0005\u0001\u0000\u0000\u0000EF\u0007\u0000\u0000\u0000"+
-		"FI\u0005;\u0000\u0000GH\u0005T\u0000\u0000HJ\u0003\f\u0006\u0000IG\u0001"+
-		"\u0000\u0000\u0000IJ\u0001\u0000\u0000\u0000JK\u0001\u0000\u0000\u0000"+
-		"KL\u0005`\u0000\u0000L\u0007\u0001\u0000\u0000\u0000MO\u0005\u001b\u0000"+
-		"\u0000NP\u0003\f\u0006\u0000ON\u0001\u0000\u0000\u0000OP\u0001\u0000\u0000"+
-		"\u0000PQ\u0001\u0000\u0000\u0000QR\u0005`\u0000\u0000R\t\u0001\u0000\u0000"+
-		"\u0000ST\u0003\f\u0006\u0000TU\u0005`\u0000\u0000U\u000b\u0001\u0000\u0000"+
-		"\u0000VW\u0006\u0006\uffff\uffff\u0000W[\u0003\u0016\u000b\u0000XY\u0007"+
-		"\u0001\u0000\u0000Y[\u0003\f\u0006\u000fZV\u0001\u0000\u0000\u0000ZX\u0001"+
-		"\u0000\u0000\u0000[\u008d\u0001\u0000\u0000\u0000\\]\n\u000e\u0000\u0000"+
-		"]^\u0005N\u0000\u0000^\u008c\u0003\f\u0006\u000e_`\n\r\u0000\u0000`a\u0007"+
-		"\u0002\u0000\u0000a\u008c\u0003\f\u0006\u000ebc\n\f\u0000\u0000cd\u0007"+
-		"\u0003\u0000\u0000d\u008c\u0003\f\u0006\ref\n\u000b\u0000\u0000fg\u0007"+
-		"\u0004\u0000\u0000g\u008c\u0003\f\u0006\fhi\n\n\u0000\u0000ij\u0007\u0005"+
-		"\u0000\u0000j\u008c\u0003\f\u0006\u000bkl\n\t\u0000\u0000lm\u0007\u0006"+
-		"\u0000\u0000m\u008c\u0003\f\u0006\nno\n\b\u0000\u0000op\u0005Z\u0000\u0000"+
-		"p\u008c\u0003\f\u0006\tqr\n\u0007\u0000\u0000rs\u0005\\\u0000\u0000s\u008c"+
-		"\u0003\f\u0006\btu\n\u0006\u0000\u0000uv\u0005[\u0000\u0000v\u008c\u0003"+
-		"\f\u0006\u0007wx\n\u0005\u0000\u0000xy\u0005I\u0000\u0000y\u008c\u0003"+
-		"\f\u0006\u0006z{\n\u0004\u0000\u0000{|\u0005J\u0000\u0000|\u008c\u0003"+
-		"\f\u0006\u0005}~\n\u0003\u0000\u0000~\u007f\u0005H\u0000\u0000\u007f\u008c"+
-		"\u0003\f\u0006\u0004\u0080\u0081\n\u0002\u0000\u0000\u0081\u0082\u0005"+
-		"^\u0000\u0000\u0082\u0083\u0003\f\u0006\u0000\u0083\u0084\u0005c\u0000"+
-		"\u0000\u0084\u0085\u0003\f\u0006\u0002\u0085\u008c\u0001\u0000\u0000\u0000"+
-		"\u0086\u0087\n\u0001\u0000\u0000\u0087\u0088\u0007\u0007\u0000\u0000\u0088"+
-		"\u008c\u0003\f\u0006\u0001\u0089\u008a\n\u0010\u0000\u0000\u008a\u008c"+
-		"\u0007\b\u0000\u0000\u008b\\\u0001\u0000\u0000\u0000\u008b_\u0001\u0000"+
-		"\u0000\u0000\u008bb\u0001\u0000\u0000\u0000\u008be\u0001\u0000\u0000\u0000"+
-		"\u008bh\u0001\u0000\u0000\u0000\u008bk\u0001\u0000\u0000\u0000\u008bn"+
-		"\u0001\u0000\u0000\u0000\u008bq\u0001\u0000\u0000\u0000\u008bt\u0001\u0000"+
-		"\u0000\u0000\u008bw\u0001\u0000\u0000\u0000\u008bz\u0001\u0000\u0000\u0000"+
-		"\u008b}\u0001\u0000\u0000\u0000\u008b\u0080\u0001\u0000\u0000\u0000\u008b"+
-		"\u0086\u0001\u0000\u0000\u0000\u008b\u0089\u0001\u0000\u0000\u0000\u008c"+
-		"\u008f\u0001\u0000\u0000\u0000\u008d\u008b\u0001\u0000\u0000\u0000\u008d"+
-		"\u008e\u0001\u0000\u0000\u0000\u008e\r\u0001\u0000\u0000\u0000\u008f\u008d"+
-		"\u0001\u0000\u0000\u0000\u0090\u0091\u0005\u0015\u0000\u0000\u0091\u0092"+
-		"\u0005d\u0000\u0000\u0092\u0093\u0003\f\u0006\u0000\u0093\u0094\u0005"+
-		"e\u0000\u0000\u0094\u0097\u0003\u0002\u0001\u0000\u0095\u0096\u0005\u000f"+
-		"\u0000\u0000\u0096\u0098\u0003\u0002\u0001\u0000\u0097\u0095\u0001\u0000"+
-		"\u0000\u0000\u0097\u0098\u0001\u0000\u0000\u0000\u0098\u000f\u0001\u0000"+
-		"\u0000\u0000\u0099\u009a\u0005$\u0000\u0000\u009a\u009b\u0005d\u0000\u0000"+
-		"\u009b\u009c\u0003\f\u0006\u0000\u009c\u009d\u0005e\u0000\u0000\u009d"+
-		"\u009e\u0003\u0002\u0001\u0000\u009e\u0011\u0001\u0000\u0000\u0000\u009f"+
-		"\u00a0\u0005\u001d\u0000\u0000\u00a0\u00a1\u0005d\u0000\u0000\u00a1\u00a2"+
-		"\u0003\f\u0006\u0000\u00a2\u00a3\u0005e\u0000\u0000\u00a3\u00a4\u0005"+
-		"f\u0000\u0000\u00a4\u00a5\u0005g\u0000\u0000\u00a5\u0013\u0001\u0000\u0000"+
-		"\u0000\u00a6\u00a7\u0005 \u0000\u0000\u00a7\u00a8\u0003\u0004\u0002\u0000"+
-		"\u00a8\u00a9\u0005\u0007\u0000\u0000\u00a9\u00aa\u0005d\u0000\u0000\u00aa"+
-		"\u00ab\u0005;\u0000\u0000\u00ab\u00ac\u0005e\u0000\u0000\u00ac\u00ad\u0003"+
-		"\u0004\u0002\u0000\u00ad\u0015\u0001\u0000\u0000\u0000\u00ae\u00bc\u0003"+
-		"\u001a\r\u0000\u00af\u00b0\u0005b\u0000\u0000\u00b0\u00bb\u0005;\u0000"+
-		"\u0000\u00b1\u00b2\u0005h\u0000\u0000\u00b2\u00b3\u0003\f\u0006\u0000"+
-		"\u00b3\u00b4\u0005i\u0000\u0000\u00b4\u00bb\u0001\u0000\u0000\u0000\u00b5"+
-		"\u00b7\u0005d\u0000\u0000\u00b6\u00b8\u0003\u0018\f\u0000\u00b7\u00b6"+
-		"\u0001\u0000\u0000\u0000\u00b7\u00b8\u0001\u0000\u0000\u0000\u00b8\u00b9"+
-		"\u0001\u0000\u0000\u0000\u00b9\u00bb\u0005e\u0000\u0000\u00ba\u00af\u0001"+
-		"\u0000\u0000\u0000\u00ba\u00b1\u0001\u0000\u0000\u0000\u00ba\u00b5\u0001"+
-		"\u0000\u0000\u0000\u00bb\u00be\u0001\u0000\u0000\u0000\u00bc\u00ba\u0001"+
-		"\u0000\u0000\u0000\u00bc\u00bd\u0001\u0000\u0000\u0000\u00bd\u0017\u0001"+
-		"\u0000\u0000\u0000\u00be\u00bc\u0001\u0000\u0000\u0000\u00bf\u00c4\u0003"+
-		"\f\u0006\u0000\u00c0\u00c1\u0005a\u0000\u0000\u00c1\u00c3\u0003\f\u0006"+
-		"\u0000\u00c2\u00c0\u0001\u0000\u0000\u0000\u00c3\u00c6\u0001\u0000\u0000"+
-		"\u0000\u00c4\u00c2\u0001\u0000\u0000\u0000\u00c4\u00c5\u0001\u0000\u0000"+
-		"\u0000\u00c5\u0019\u0001\u0000\u0000\u0000\u00c6\u00c4\u0001\u0000\u0000"+
-		"\u0000\u00c7\u00c8\u0005d\u0000\u0000\u00c8\u00c9\u0003\f\u0006\u0000"+
-		"\u00c9\u00ca\u0005e\u0000\u0000\u00ca\u00d4\u0001\u0000\u0000\u0000\u00cb"+
-		"\u00d4\u0003$\u0012\u0000\u00cc\u00d4\u0003\u001c\u000e\u0000\u00cd\u00d4"+
-		"\u0003\u001e\u000f\u0000\u00ce\u00d4\u0003 \u0010\u0000\u00cf\u00d4\u0005"+
-		";\u0000\u0000\u00d0\u00d4\u0007\t\u0000\u0000\u00d1\u00d4\u00059\u0000"+
-		"\u0000\u00d2\u00d4\u0007\n\u0000\u0000\u00d3\u00c7\u0001\u0000\u0000\u0000"+
-		"\u00d3\u00cb\u0001\u0000\u0000\u0000\u00d3\u00cc\u0001\u0000\u0000\u0000"+
-		"\u00d3\u00cd\u0001\u0000\u0000\u0000\u00d3\u00ce\u0001\u0000\u0000\u0000"+
-		"\u00d3\u00cf\u0001\u0000\u0000\u0000\u00d3\u00d0\u0001\u0000\u0000\u0000"+
-		"\u00d3\u00d1\u0001\u0000\u0000\u0000\u00d3\u00d2\u0001\u0000\u0000\u0000"+
-		"\u00d4\u001b\u0001\u0000\u0000\u0000\u00d5\u00de\u0005h\u0000\u0000\u00d6"+
-		"\u00db\u0003\f\u0006\u0000\u00d7\u00d8\u0005a\u0000\u0000\u00d8\u00da"+
-		"\u0003\f\u0006\u0000\u00d9\u00d7\u0001\u0000\u0000\u0000\u00da\u00dd\u0001"+
-		"\u0000\u0000\u0000\u00db\u00d9\u0001\u0000\u0000\u0000\u00db\u00dc\u0001"+
-		"\u0000\u0000\u0000\u00dc\u00df\u0001\u0000\u0000\u0000\u00dd\u00db\u0001"+
-		"\u0000\u0000\u0000\u00de\u00d6\u0001\u0000\u0000\u0000\u00de\u00df\u0001"+
-		"\u0000\u0000\u0000\u00df\u00e0\u0001\u0000\u0000\u0000\u00e0\u00e1\u0005"+
-		"i\u0000\u0000\u00e1\u001d\u0001\u0000\u0000\u0000\u00e2\u00ef\u0005f\u0000"+
-		"\u0000\u00e3\u00e4\u0005;\u0000\u0000\u00e4\u00e5\u0005c\u0000\u0000\u00e5"+
-		"\u00ec\u0003\f\u0006\u0000\u00e6\u00e7\u0005a\u0000\u0000\u00e7\u00e8"+
-		"\u0005;\u0000\u0000\u00e8\u00e9\u0005c\u0000\u0000\u00e9\u00eb\u0003\f"+
-		"\u0006\u0000\u00ea\u00e6\u0001\u0000\u0000\u0000\u00eb\u00ee\u0001\u0000"+
-		"\u0000\u0000\u00ec\u00ea\u0001\u0000\u0000\u0000\u00ec\u00ed\u0001\u0000"+
-		"\u0000\u0000\u00ed\u00f0\u0001\u0000\u0000\u0000\u00ee\u00ec\u0001\u0000"+
-		"\u0000\u0000\u00ef\u00e3\u0001\u0000\u0000\u0000\u00ef\u00f0\u0001\u0000"+
-		"\u0000\u0000\u00f0\u00f1\u0001\u0000\u0000\u0000\u00f1\u00f2\u0005g\u0000"+
-		"\u0000\u00f2\u001f\u0001\u0000\u0000\u0000\u00f3\u00f7\u0005:\u0000\u0000"+
-		"\u00f4\u00f6\u0007\u000b\u0000\u0000\u00f5\u00f4\u0001\u0000\u0000\u0000"+
-		"\u00f6\u00f9\u0001\u0000\u0000\u0000\u00f7\u00f5\u0001\u0000\u0000\u0000"+
-		"\u00f7\u00f8\u0001\u0000\u0000\u0000\u00f8\u00fa\u0001\u0000\u0000\u0000"+
-		"\u00f9\u00f7\u0001\u0000\u0000\u0000\u00fa\u00fb\u0005m\u0000\u0000\u00fb"+
-		"!\u0001\u0000\u0000\u0000\u00fc\u00fd\u0005\u0014\u0000\u0000\u00fd\u00fe"+
-		"\u0005;\u0000\u0000\u00fe\u0100\u0005d\u0000\u0000\u00ff\u0101\u0003&"+
-		"\u0013\u0000\u0100\u00ff\u0001\u0000\u0000\u0000\u0100\u0101\u0001\u0000"+
-		"\u0000\u0000\u0101\u0102\u0001\u0000\u0000\u0000\u0102\u0103\u0005e\u0000"+
-		"\u0000\u0103\u0104\u0003\u0004\u0002\u0000\u0104#\u0001\u0000\u0000\u0000"+
-		"\u0105\u0107\u0005\u0014\u0000\u0000\u0106\u0108\u0005;\u0000\u0000\u0107"+
-		"\u0106\u0001\u0000\u0000\u0000\u0107\u0108\u0001\u0000\u0000\u0000\u0108"+
-		"\u0109\u0001\u0000\u0000\u0000\u0109\u010b\u0005d\u0000\u0000\u010a\u010c"+
-		"\u0003&\u0013\u0000\u010b\u010a\u0001\u0000\u0000\u0000\u010b\u010c\u0001"+
-		"\u0000\u0000\u0000\u010c\u010d\u0001\u0000\u0000\u0000\u010d\u010e\u0005"+
-		"e\u0000\u0000\u010e\u0113\u0003\u0004\u0002\u0000\u010f\u0110\u0005;\u0000"+
-		"\u0000\u0110\u0111\u0005<\u0000\u0000\u0111\u0113\u0003\f\u0006\u0000"+
-		"\u0112\u0105\u0001\u0000\u0000\u0000\u0112\u010f\u0001\u0000\u0000\u0000"+
-		"\u0113%\u0001\u0000\u0000\u0000\u0114\u0119\u0005;\u0000\u0000\u0115\u0116"+
-		"\u0005a\u0000\u0000\u0116\u0118\u0005;\u0000\u0000\u0117\u0115\u0001\u0000"+
-		"\u0000\u0000\u0118\u011b\u0001\u0000\u0000\u0000\u0119\u0117\u0001\u0000"+
-		"\u0000\u0000\u0119\u011a\u0001\u0000\u0000\u0000\u011a\'\u0001\u0000\u0000"+
-		"\u0000\u011b\u0119\u0001\u0000\u0000\u0000\u0018+:@IOZ\u008b\u008d\u0097"+
-		"\u00b7\u00ba\u00bc\u00c4\u00d3\u00db\u00de\u00ec\u00ef\u00f7\u0100\u0107"+
-		"\u010b\u0112\u0119";
+		"\u0001\u0006\u0001\u0006\u0001\u0006\u0005\u0006\u0098\b\u0006\n\u0006"+
+		"\f\u0006\u009b\t\u0006\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007"+
+		"\u0001\u0007\u0001\u0007\u0001\u0007\u0003\u0007\u00a4\b\u0007\u0001\b"+
+		"\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001"+
+		"\b\u0001\b\u0001\b\u0001\b\u0003\b\u00b3\b\b\u0001\b\u0001\b\u0001\b\u0003"+
+		"\b\u00b8\b\b\u0001\b\u0001\b\u0003\b\u00bc\b\b\u0001\b\u0001\b\u0003\b"+
+		"\u00c0\b\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0003\b\u00c7\b\b\u0001"+
+		"\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0003"+
+		"\b\u00d2\b\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0001\b\u0003\b\u00da"+
+		"\b\b\u0001\t\u0001\t\u0001\t\u0001\t\u0003\t\u00e0\b\t\u0001\t\u0001\t"+
+		"\u0001\t\u0001\t\u0003\t\u00e6\b\t\u0005\t\u00e8\b\t\n\t\f\t\u00eb\t\t"+
+		"\u0001\t\u0003\t\u00ee\b\t\u0001\n\u0001\n\u0001\n\u0003\n\u00f3\b\n\u0001"+
+		"\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0005"+
+		"\u000b\u00fb\b\u000b\n\u000b\f\u000b\u00fe\t\u000b\u0001\u000b\u0003\u000b"+
+		"\u0101\b\u000b\u0001\u000b\u0001\u000b\u0001\f\u0001\f\u0001\f\u0001\f"+
+		"\u0005\f\u0109\b\f\n\f\f\f\u010c\t\f\u0001\r\u0001\r\u0001\r\u0005\r\u0111"+
+		"\b\r\n\r\f\r\u0114\t\r\u0001\u000e\u0001\u000e\u0001\u000e\u0003\u000e"+
+		"\u0119\b\u000e\u0001\u000e\u0003\u000e\u011c\b\u000e\u0001\u000f\u0001"+
+		"\u000f\u0001\u000f\u0001\u000f\u0003\u000f\u0122\b\u000f\u0001\u000f\u0001"+
+		"\u000f\u0001\u0010\u0001\u0010\u0001\u0010\u0001\u0011\u0001\u0011\u0001"+
+		"\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0001"+
+		"\u0011\u0003\u0011\u0132\b\u0011\u0001\u0011\u0005\u0011\u0135\b\u0011"+
+		"\n\u0011\f\u0011\u0138\t\u0011\u0001\u0012\u0001\u0012\u0001\u0012\u0005"+
+		"\u0012\u013d\b\u0012\n\u0012\f\u0012\u0140\t\u0012\u0001\u0013\u0001\u0013"+
+		"\u0001\u0013\u0001\u0013\u0001\u0013\u0001\u0013\u0001\u0013\u0001\u0013"+
+		"\u0001\u0013\u0001\u0013\u0001\u0013\u0001\u0013\u0003\u0013\u014e\b\u0013"+
+		"\u0001\u0014\u0001\u0014\u0001\u0014\u0001\u0014\u0005\u0014\u0154\b\u0014"+
+		"\n\u0014\f\u0014\u0157\t\u0014\u0003\u0014\u0159\b\u0014\u0001\u0014\u0001"+
+		"\u0014\u0001\u0015\u0001\u0015\u0001\u0015\u0001\u0015\u0001\u0015\u0001"+
+		"\u0015\u0001\u0015\u0001\u0015\u0005\u0015\u0165\b\u0015\n\u0015\f\u0015"+
+		"\u0168\t\u0015\u0003\u0015\u016a\b\u0015\u0001\u0015\u0001\u0015\u0001"+
+		"\u0016\u0001\u0016\u0005\u0016\u0170\b\u0016\n\u0016\f\u0016\u0173\t\u0016"+
+		"\u0001\u0016\u0001\u0016\u0001\u0017\u0001\u0017\u0001\u0017\u0001\u0017"+
+		"\u0003\u0017\u017b\b\u0017\u0001\u0017\u0001\u0017\u0001\u0017\u0001\u0018"+
+		"\u0001\u0018\u0003\u0018\u0182\b\u0018\u0001\u0018\u0001\u0018\u0003\u0018"+
+		"\u0186\b\u0018\u0001\u0018\u0001\u0018\u0001\u0018\u0001\u0018\u0001\u0018"+
+		"\u0003\u0018\u018d\b\u0018\u0001\u0019\u0001\u0019\u0001\u0019\u0005\u0019"+
+		"\u0192\b\u0019\n\u0019\f\u0019\u0195\t\u0019\u0001\u0019\u0000\u0001\f"+
+		"\u001a\u0000\u0002\u0004\u0006\b\n\f\u000e\u0010\u0012\u0014\u0016\u0018"+
+		"\u001a\u001c\u001e \"$&(*,.02\u0000\f\u0003\u0000\t\t\"\"\'\'\u0007\u0000"+
+		"\u0004\u0004\r\r!!##KMUV]]\u0001\u0000WY\u0001\u0000UV\u0001\u0000CE\u0004"+
+		"\u0000\u0017\u0017\u0019\u0019ABFG\u0001\u0000=@\u0001\u0000OT\u0001\u0000"+
+		"LM\u0001\u000048\u0001\u000003\u0001\u0000no\u01c8\u00007\u0001\u0000"+
+		"\u0000\u0000\u0002F\u0001\u0000\u0000\u0000\u0004H\u0001\u0000\u0000\u0000"+
+		"\u0006Q\u0001\u0000\u0000\u0000\bY\u0001\u0000\u0000\u0000\n_\u0001\u0000"+
+		"\u0000\u0000\ff\u0001\u0000\u0000\u0000\u000e\u009c\u0001\u0000\u0000"+
+		"\u0000\u0010\u00d9\u0001\u0000\u0000\u0000\u0012\u00ed\u0001\u0000\u0000"+
+		"\u0000\u0014\u00f2\u0001\u0000\u0000\u0000\u0016\u00f4\u0001\u0000\u0000"+
+		"\u0000\u0018\u0104\u0001\u0000\u0000\u0000\u001a\u010d\u0001\u0000\u0000"+
+		"\u0000\u001c\u0115\u0001\u0000\u0000\u0000\u001e\u011d\u0001\u0000\u0000"+
+		"\u0000 \u0125\u0001\u0000\u0000\u0000\"\u0128\u0001\u0000\u0000\u0000"+
+		"$\u0139\u0001\u0000\u0000\u0000&\u014d\u0001\u0000\u0000\u0000(\u014f"+
+		"\u0001\u0000\u0000\u0000*\u015c\u0001\u0000\u0000\u0000,\u016d\u0001\u0000"+
+		"\u0000\u0000.\u0176\u0001\u0000\u0000\u00000\u018c\u0001\u0000\u0000\u0000"+
+		"2\u018e\u0001\u0000\u0000\u000046\u0003\u0002\u0001\u000054\u0001\u0000"+
+		"\u0000\u000069\u0001\u0000\u0000\u000075\u0001\u0000\u0000\u000078\u0001"+
+		"\u0000\u0000\u00008:\u0001\u0000\u0000\u000097\u0001\u0000\u0000\u0000"+
+		":;\u0005\u0000\u0000\u0001;\u0001\u0001\u0000\u0000\u0000<G\u0003\u0004"+
+		"\u0002\u0000=G\u0003\u0006\u0003\u0000>G\u0003\b\u0004\u0000?G\u0003\u000e"+
+		"\u0007\u0000@G\u0003\u0010\b\u0000AG\u0003\u0016\u000b\u0000BG\u0003\u001c"+
+		"\u000e\u0000CG\u0003.\u0017\u0000DG\u0003\n\u0005\u0000EG\u0005`\u0000"+
+		"\u0000F<\u0001\u0000\u0000\u0000F=\u0001\u0000\u0000\u0000F>\u0001\u0000"+
+		"\u0000\u0000F?\u0001\u0000\u0000\u0000F@\u0001\u0000\u0000\u0000FA\u0001"+
+		"\u0000\u0000\u0000FB\u0001\u0000\u0000\u0000FC\u0001\u0000\u0000\u0000"+
+		"FD\u0001\u0000\u0000\u0000FE\u0001\u0000\u0000\u0000G\u0003\u0001\u0000"+
+		"\u0000\u0000HL\u0005f\u0000\u0000IK\u0003\u0002\u0001\u0000JI\u0001\u0000"+
+		"\u0000\u0000KN\u0001\u0000\u0000\u0000LJ\u0001\u0000\u0000\u0000LM\u0001"+
+		"\u0000\u0000\u0000MO\u0001\u0000\u0000\u0000NL\u0001\u0000\u0000\u0000"+
+		"OP\u0005g\u0000\u0000P\u0005\u0001\u0000\u0000\u0000QR\u0007\u0000\u0000"+
+		"\u0000RU\u0005;\u0000\u0000ST\u0005T\u0000\u0000TV\u0003\f\u0006\u0000"+
+		"US\u0001\u0000\u0000\u0000UV\u0001\u0000\u0000\u0000VW\u0001\u0000\u0000"+
+		"\u0000WX\u0005`\u0000\u0000X\u0007\u0001\u0000\u0000\u0000Y[\u0005\u001b"+
+		"\u0000\u0000Z\\\u0003\f\u0006\u0000[Z\u0001\u0000\u0000\u0000[\\\u0001"+
+		"\u0000\u0000\u0000\\]\u0001\u0000\u0000\u0000]^\u0005`\u0000\u0000^\t"+
+		"\u0001\u0000\u0000\u0000_`\u0003\f\u0006\u0000`a\u0005`\u0000\u0000a\u000b"+
+		"\u0001\u0000\u0000\u0000bc\u0006\u0006\uffff\uffff\u0000cg\u0003\"\u0011"+
+		"\u0000de\u0007\u0001\u0000\u0000eg\u0003\f\u0006\u000ffb\u0001\u0000\u0000"+
+		"\u0000fd\u0001\u0000\u0000\u0000g\u0099\u0001\u0000\u0000\u0000hi\n\u000e"+
+		"\u0000\u0000ij\u0005N\u0000\u0000j\u0098\u0003\f\u0006\u000ekl\n\r\u0000"+
+		"\u0000lm\u0007\u0002\u0000\u0000m\u0098\u0003\f\u0006\u000eno\n\f\u0000"+
+		"\u0000op\u0007\u0003\u0000\u0000p\u0098\u0003\f\u0006\rqr\n\u000b\u0000"+
+		"\u0000rs\u0007\u0004\u0000\u0000s\u0098\u0003\f\u0006\ftu\n\n\u0000\u0000"+
+		"uv\u0007\u0005\u0000\u0000v\u0098\u0003\f\u0006\u000bwx\n\t\u0000\u0000"+
+		"xy\u0007\u0006\u0000\u0000y\u0098\u0003\f\u0006\nz{\n\b\u0000\u0000{|"+
+		"\u0005Z\u0000\u0000|\u0098\u0003\f\u0006\t}~\n\u0007\u0000\u0000~\u007f"+
+		"\u0005\\\u0000\u0000\u007f\u0098\u0003\f\u0006\b\u0080\u0081\n\u0006\u0000"+
+		"\u0000\u0081\u0082\u0005[\u0000\u0000\u0082\u0098\u0003\f\u0006\u0007"+
+		"\u0083\u0084\n\u0005\u0000\u0000\u0084\u0085\u0005I\u0000\u0000\u0085"+
+		"\u0098\u0003\f\u0006\u0006\u0086\u0087\n\u0004\u0000\u0000\u0087\u0088"+
+		"\u0005J\u0000\u0000\u0088\u0098\u0003\f\u0006\u0005\u0089\u008a\n\u0003"+
+		"\u0000\u0000\u008a\u008b\u0005H\u0000\u0000\u008b\u0098\u0003\f\u0006"+
+		"\u0004\u008c\u008d\n\u0002\u0000\u0000\u008d\u008e\u0005^\u0000\u0000"+
+		"\u008e\u008f\u0003\f\u0006\u0000\u008f\u0090\u0005c\u0000\u0000\u0090"+
+		"\u0091\u0003\f\u0006\u0002\u0091\u0098\u0001\u0000\u0000\u0000\u0092\u0093"+
+		"\n\u0001\u0000\u0000\u0093\u0094\u0007\u0007\u0000\u0000\u0094\u0098\u0003"+
+		"\f\u0006\u0001\u0095\u0096\n\u0010\u0000\u0000\u0096\u0098\u0007\b\u0000"+
+		"\u0000\u0097h\u0001\u0000\u0000\u0000\u0097k\u0001\u0000\u0000\u0000\u0097"+
+		"n\u0001\u0000\u0000\u0000\u0097q\u0001\u0000\u0000\u0000\u0097t\u0001"+
+		"\u0000\u0000\u0000\u0097w\u0001\u0000\u0000\u0000\u0097z\u0001\u0000\u0000"+
+		"\u0000\u0097}\u0001\u0000\u0000\u0000\u0097\u0080\u0001\u0000\u0000\u0000"+
+		"\u0097\u0083\u0001\u0000\u0000\u0000\u0097\u0086\u0001\u0000\u0000\u0000"+
+		"\u0097\u0089\u0001\u0000\u0000\u0000\u0097\u008c\u0001\u0000\u0000\u0000"+
+		"\u0097\u0092\u0001\u0000\u0000\u0000\u0097\u0095\u0001\u0000\u0000\u0000"+
+		"\u0098\u009b\u0001\u0000\u0000\u0000\u0099\u0097\u0001\u0000\u0000\u0000"+
+		"\u0099\u009a\u0001\u0000\u0000\u0000\u009a\r\u0001\u0000\u0000\u0000\u009b"+
+		"\u0099\u0001\u0000\u0000\u0000\u009c\u009d\u0005\u0015\u0000\u0000\u009d"+
+		"\u009e\u0005d\u0000\u0000\u009e\u009f\u0003\f\u0006\u0000\u009f\u00a0"+
+		"\u0005e\u0000\u0000\u00a0\u00a3\u0003\u0002\u0001\u0000\u00a1\u00a2\u0005"+
+		"\u000f\u0000\u0000\u00a2\u00a4\u0003\u0002\u0001\u0000\u00a3\u00a1\u0001"+
+		"\u0000\u0000\u0000\u00a3\u00a4\u0001\u0000\u0000\u0000\u00a4\u000f\u0001"+
+		"\u0000\u0000\u0000\u00a5\u00a6\u0005$\u0000\u0000\u00a6\u00a7\u0005d\u0000"+
+		"\u0000\u00a7\u00a8\u0003\f\u0006\u0000\u00a8\u00a9\u0005e\u0000\u0000"+
+		"\u00a9\u00aa\u0003\u0002\u0001\u0000\u00aa\u00da\u0001\u0000\u0000\u0000"+
+		"\u00ab\u00ac\u0005\u000e\u0000\u0000\u00ac\u00ad\u0003\u0002\u0001\u0000"+
+		"\u00ad\u00ae\u0005$\u0000\u0000\u00ae\u00af\u0005d\u0000\u0000\u00af\u00b0"+
+		"\u0003\f\u0006\u0000\u00b0\u00b2\u0005e\u0000\u0000\u00b1\u00b3\u0005"+
+		"`\u0000\u0000\u00b2\u00b1\u0001\u0000\u0000\u0000\u00b2\u00b3\u0001\u0000"+
+		"\u0000\u0000\u00b3\u00da\u0001\u0000\u0000\u0000\u00b4\u00b5\u0005\u0013"+
+		"\u0000\u0000\u00b5\u00b7\u0005d\u0000\u0000\u00b6\u00b8\u0003\u0012\t"+
+		"\u0000\u00b7\u00b6\u0001\u0000\u0000\u0000\u00b7\u00b8\u0001\u0000\u0000"+
+		"\u0000\u00b8\u00b9\u0001\u0000\u0000\u0000\u00b9\u00bb\u0005`\u0000\u0000"+
+		"\u00ba\u00bc\u0003\f\u0006\u0000\u00bb\u00ba\u0001\u0000\u0000\u0000\u00bb"+
+		"\u00bc\u0001\u0000\u0000\u0000\u00bc\u00bd\u0001\u0000\u0000\u0000\u00bd"+
+		"\u00bf\u0005`\u0000\u0000\u00be\u00c0\u0003\f\u0006\u0000\u00bf\u00be"+
+		"\u0001\u0000\u0000\u0000\u00bf\u00c0\u0001\u0000\u0000\u0000\u00c0\u00c1"+
+		"\u0001\u0000\u0000\u0000\u00c1\u00c2\u0005e\u0000\u0000\u00c2\u00da\u0003"+
+		"\u0002\u0001\u0000\u00c3\u00c4\u0005\u0013\u0000\u0000\u00c4\u00c6\u0005"+
+		"d\u0000\u0000\u00c5\u00c7\u0003\u0014\n\u0000\u00c6\u00c5\u0001\u0000"+
+		"\u0000\u0000\u00c6\u00c7\u0001\u0000\u0000\u0000\u00c7\u00c8\u0001\u0000"+
+		"\u0000\u0000\u00c8\u00c9\u0005;\u0000\u0000\u00c9\u00ca\u0005\u0017\u0000"+
+		"\u0000\u00ca\u00cb\u0003\f\u0006\u0000\u00cb\u00cc\u0005e\u0000\u0000"+
+		"\u00cc\u00cd\u0003\u0002\u0001\u0000\u00cd\u00da\u0001\u0000\u0000\u0000"+
+		"\u00ce\u00cf\u0005\u0013\u0000\u0000\u00cf\u00d1\u0005d\u0000\u0000\u00d0"+
+		"\u00d2\u0003\u0014\n\u0000\u00d1\u00d0\u0001\u0000\u0000\u0000\u00d1\u00d2"+
+		"\u0001\u0000\u0000\u0000\u00d2\u00d3\u0001\u0000\u0000\u0000\u00d3\u00d4"+
+		"\u0005;\u0000\u0000\u00d4\u00d5\u0005\u0018\u0000\u0000\u00d5\u00d6\u0003"+
+		"\f\u0006\u0000\u00d6\u00d7\u0005e\u0000\u0000\u00d7\u00d8\u0003\u0002"+
+		"\u0001\u0000\u00d8\u00da\u0001\u0000\u0000\u0000\u00d9\u00a5\u0001\u0000"+
+		"\u0000\u0000\u00d9\u00ab\u0001\u0000\u0000\u0000\u00d9\u00b4\u0001\u0000"+
+		"\u0000\u0000\u00d9\u00c3\u0001\u0000\u0000\u0000\u00d9\u00ce\u0001\u0000"+
+		"\u0000\u0000\u00da\u0011\u0001\u0000\u0000\u0000\u00db\u00dc\u0003\u0014"+
+		"\n\u0000\u00dc\u00df\u0005;\u0000\u0000\u00dd\u00de\u0005T\u0000\u0000"+
+		"\u00de\u00e0\u0003\f\u0006\u0000\u00df\u00dd\u0001\u0000\u0000\u0000\u00df"+
+		"\u00e0\u0001\u0000\u0000\u0000\u00e0\u00e9\u0001\u0000\u0000\u0000\u00e1"+
+		"\u00e2\u0005a\u0000\u0000\u00e2\u00e5\u0005;\u0000\u0000\u00e3\u00e4\u0005"+
+		"T\u0000\u0000\u00e4\u00e6\u0003\f\u0006\u0000\u00e5\u00e3\u0001\u0000"+
+		"\u0000\u0000\u00e5\u00e6\u0001\u0000\u0000\u0000\u00e6\u00e8\u0001\u0000"+
+		"\u0000\u0000\u00e7\u00e1\u0001\u0000\u0000\u0000\u00e8\u00eb\u0001\u0000"+
+		"\u0000\u0000\u00e9\u00e7\u0001\u0000\u0000\u0000\u00e9\u00ea\u0001\u0000"+
+		"\u0000\u0000\u00ea\u00ee\u0001\u0000\u0000\u0000\u00eb\u00e9\u0001\u0000"+
+		"\u0000\u0000\u00ec\u00ee\u0003\f\u0006\u0000\u00ed\u00db\u0001\u0000\u0000"+
+		"\u0000\u00ed\u00ec\u0001\u0000\u0000\u0000\u00ee\u0013\u0001\u0000\u0000"+
+		"\u0000\u00ef\u00f3\u0005\"\u0000\u0000\u00f0\u00f3\u0005\'\u0000\u0000"+
+		"\u00f1\u00f3\u0005\t\u0000\u0000\u00f2\u00ef\u0001\u0000\u0000\u0000\u00f2"+
+		"\u00f0\u0001\u0000\u0000\u0000\u00f2\u00f1\u0001\u0000\u0000\u0000\u00f3"+
+		"\u0015\u0001\u0000\u0000\u0000\u00f4\u00f5\u0005\u001d\u0000\u0000\u00f5"+
+		"\u00f6\u0005d\u0000\u0000\u00f6\u00f7\u0003\f\u0006\u0000\u00f7\u00f8"+
+		"\u0005e\u0000\u0000\u00f8\u00fc\u0005f\u0000\u0000\u00f9\u00fb\u0003\u0018"+
+		"\f\u0000\u00fa\u00f9\u0001\u0000\u0000\u0000\u00fb\u00fe\u0001\u0000\u0000"+
+		"\u0000\u00fc\u00fa\u0001\u0000\u0000\u0000\u00fc\u00fd\u0001\u0000\u0000"+
+		"\u0000\u00fd\u0100\u0001\u0000\u0000\u0000\u00fe\u00fc\u0001\u0000\u0000"+
+		"\u0000\u00ff\u0101\u0003\u001a\r\u0000\u0100\u00ff\u0001\u0000\u0000\u0000"+
+		"\u0100\u0101\u0001\u0000\u0000\u0000\u0101\u0102\u0001\u0000\u0000\u0000"+
+		"\u0102\u0103\u0005g\u0000\u0000\u0103\u0017\u0001\u0000\u0000\u0000\u0104"+
+		"\u0105\u0005\u0006\u0000\u0000\u0105\u0106\u0003\f\u0006\u0000\u0106\u010a"+
+		"\u0005c\u0000\u0000\u0107\u0109\u0003\u0002\u0001\u0000\u0108\u0107\u0001"+
+		"\u0000\u0000\u0000\u0109\u010c\u0001\u0000\u0000\u0000\u010a\u0108\u0001"+
+		"\u0000\u0000\u0000\u010a\u010b\u0001\u0000\u0000\u0000\u010b\u0019\u0001"+
+		"\u0000\u0000\u0000\u010c\u010a\u0001\u0000\u0000\u0000\u010d\u010e\u0005"+
+		"\f\u0000\u0000\u010e\u0112\u0005c\u0000\u0000\u010f\u0111\u0003\u0002"+
+		"\u0001\u0000\u0110\u010f\u0001\u0000\u0000\u0000\u0111\u0114\u0001\u0000"+
+		"\u0000\u0000\u0112\u0110\u0001\u0000\u0000\u0000\u0112\u0113\u0001\u0000"+
+		"\u0000\u0000\u0113\u001b\u0001\u0000\u0000\u0000\u0114\u0112\u0001\u0000"+
+		"\u0000\u0000\u0115\u0116\u0005 \u0000\u0000\u0116\u0118\u0003\u0004\u0002"+
+		"\u0000\u0117\u0119\u0003\u001e\u000f\u0000\u0118\u0117\u0001\u0000\u0000"+
+		"\u0000\u0118\u0119\u0001\u0000\u0000\u0000\u0119\u011b\u0001\u0000\u0000"+
+		"\u0000\u011a\u011c\u0003 \u0010\u0000\u011b\u011a\u0001\u0000\u0000\u0000"+
+		"\u011b\u011c\u0001\u0000\u0000\u0000\u011c\u001d\u0001\u0000\u0000\u0000"+
+		"\u011d\u0121\u0005\u0007\u0000\u0000\u011e\u011f\u0005d\u0000\u0000\u011f"+
+		"\u0120\u0005;\u0000\u0000\u0120\u0122\u0005e\u0000\u0000\u0121\u011e\u0001"+
+		"\u0000\u0000\u0000\u0121\u0122\u0001\u0000\u0000\u0000\u0122\u0123\u0001"+
+		"\u0000\u0000\u0000\u0123\u0124\u0003\u0004\u0002\u0000\u0124\u001f\u0001"+
+		"\u0000\u0000\u0000\u0125\u0126\u0005\u0012\u0000\u0000\u0126\u0127\u0003"+
+		"\u0004\u0002\u0000\u0127!\u0001\u0000\u0000\u0000\u0128\u0136\u0003&\u0013"+
+		"\u0000\u0129\u012a\u0005b\u0000\u0000\u012a\u0135\u0005;\u0000\u0000\u012b"+
+		"\u012c\u0005h\u0000\u0000\u012c\u012d\u0003\f\u0006\u0000\u012d\u012e"+
+		"\u0005i\u0000\u0000\u012e\u0135\u0001\u0000\u0000\u0000\u012f\u0131\u0005"+
+		"d\u0000\u0000\u0130\u0132\u0003$\u0012\u0000\u0131\u0130\u0001\u0000\u0000"+
+		"\u0000\u0131\u0132\u0001\u0000\u0000\u0000\u0132\u0133\u0001\u0000\u0000"+
+		"\u0000\u0133\u0135\u0005e\u0000\u0000\u0134\u0129\u0001\u0000\u0000\u0000"+
+		"\u0134\u012b\u0001\u0000\u0000\u0000\u0134\u012f\u0001\u0000\u0000\u0000"+
+		"\u0135\u0138\u0001\u0000\u0000\u0000\u0136\u0134\u0001\u0000\u0000\u0000"+
+		"\u0136\u0137\u0001\u0000\u0000\u0000\u0137#\u0001\u0000\u0000\u0000\u0138"+
+		"\u0136\u0001\u0000\u0000\u0000\u0139\u013e\u0003\f\u0006\u0000\u013a\u013b"+
+		"\u0005a\u0000\u0000\u013b\u013d\u0003\f\u0006\u0000\u013c\u013a\u0001"+
+		"\u0000\u0000\u0000\u013d\u0140\u0001\u0000\u0000\u0000\u013e\u013c\u0001"+
+		"\u0000\u0000\u0000\u013e\u013f\u0001\u0000\u0000\u0000\u013f%\u0001\u0000"+
+		"\u0000\u0000\u0140\u013e\u0001\u0000\u0000\u0000\u0141\u0142\u0005d\u0000"+
+		"\u0000\u0142\u0143\u0003\f\u0006\u0000\u0143\u0144\u0005e\u0000\u0000"+
+		"\u0144\u014e\u0001\u0000\u0000\u0000\u0145\u014e\u00030\u0018\u0000\u0146"+
+		"\u014e\u0003(\u0014\u0000\u0147\u014e\u0003*\u0015\u0000\u0148\u014e\u0003"+
+		",\u0016\u0000\u0149\u014e\u0005;\u0000\u0000\u014a\u014e\u0007\t\u0000"+
+		"\u0000\u014b\u014e\u00059\u0000\u0000\u014c\u014e\u0007\n\u0000\u0000"+
+		"\u014d\u0141\u0001\u0000\u0000\u0000\u014d\u0145\u0001\u0000\u0000\u0000"+
+		"\u014d\u0146\u0001\u0000\u0000\u0000\u014d\u0147\u0001\u0000\u0000\u0000"+
+		"\u014d\u0148\u0001\u0000\u0000\u0000\u014d\u0149\u0001\u0000\u0000\u0000"+
+		"\u014d\u014a\u0001\u0000\u0000\u0000\u014d\u014b\u0001\u0000\u0000\u0000"+
+		"\u014d\u014c\u0001\u0000\u0000\u0000\u014e\'\u0001\u0000\u0000\u0000\u014f"+
+		"\u0158\u0005h\u0000\u0000\u0150\u0155\u0003\f\u0006\u0000\u0151\u0152"+
+		"\u0005a\u0000\u0000\u0152\u0154\u0003\f\u0006\u0000\u0153\u0151\u0001"+
+		"\u0000\u0000\u0000\u0154\u0157\u0001\u0000\u0000\u0000\u0155\u0153\u0001"+
+		"\u0000\u0000\u0000\u0155\u0156\u0001\u0000\u0000\u0000\u0156\u0159\u0001"+
+		"\u0000\u0000\u0000\u0157\u0155\u0001\u0000\u0000\u0000\u0158\u0150\u0001"+
+		"\u0000\u0000\u0000\u0158\u0159\u0001\u0000\u0000\u0000\u0159\u015a\u0001"+
+		"\u0000\u0000\u0000\u015a\u015b\u0005i\u0000\u0000\u015b)\u0001\u0000\u0000"+
+		"\u0000\u015c\u0169\u0005f\u0000\u0000\u015d\u015e\u0005;\u0000\u0000\u015e"+
+		"\u015f\u0005c\u0000\u0000\u015f\u0166\u0003\f\u0006\u0000\u0160\u0161"+
+		"\u0005a\u0000\u0000\u0161\u0162\u0005;\u0000\u0000\u0162\u0163\u0005c"+
+		"\u0000\u0000\u0163\u0165\u0003\f\u0006\u0000\u0164\u0160\u0001\u0000\u0000"+
+		"\u0000\u0165\u0168\u0001\u0000\u0000\u0000\u0166\u0164\u0001\u0000\u0000"+
+		"\u0000\u0166\u0167\u0001\u0000\u0000\u0000\u0167\u016a\u0001\u0000\u0000"+
+		"\u0000\u0168\u0166\u0001\u0000\u0000\u0000\u0169\u015d\u0001\u0000\u0000"+
+		"\u0000\u0169\u016a\u0001\u0000\u0000\u0000\u016a\u016b\u0001\u0000\u0000"+
+		"\u0000\u016b\u016c\u0005g\u0000\u0000\u016c+\u0001\u0000\u0000\u0000\u016d"+
+		"\u0171\u0005:\u0000\u0000\u016e\u0170\u0007\u000b\u0000\u0000\u016f\u016e"+
+		"\u0001\u0000\u0000\u0000\u0170\u0173\u0001\u0000\u0000\u0000\u0171\u016f"+
+		"\u0001\u0000\u0000\u0000\u0171\u0172\u0001\u0000\u0000\u0000\u0172\u0174"+
+		"\u0001\u0000\u0000\u0000\u0173\u0171\u0001\u0000\u0000\u0000\u0174\u0175"+
+		"\u0005m\u0000\u0000\u0175-\u0001\u0000\u0000\u0000\u0176\u0177\u0005\u0014"+
+		"\u0000\u0000\u0177\u0178\u0005;\u0000\u0000\u0178\u017a\u0005d\u0000\u0000"+
+		"\u0179\u017b\u00032\u0019\u0000\u017a\u0179\u0001\u0000\u0000\u0000\u017a"+
+		"\u017b\u0001\u0000\u0000\u0000\u017b\u017c\u0001\u0000\u0000\u0000\u017c"+
+		"\u017d\u0005e\u0000\u0000\u017d\u017e\u0003\u0004\u0002\u0000\u017e/\u0001"+
+		"\u0000\u0000\u0000\u017f\u0181\u0005\u0014\u0000\u0000\u0180\u0182\u0005"+
+		";\u0000\u0000\u0181\u0180\u0001\u0000\u0000\u0000\u0181\u0182\u0001\u0000"+
+		"\u0000\u0000\u0182\u0183\u0001\u0000\u0000\u0000\u0183\u0185\u0005d\u0000"+
+		"\u0000\u0184\u0186\u00032\u0019\u0000\u0185\u0184\u0001\u0000\u0000\u0000"+
+		"\u0185\u0186\u0001\u0000\u0000\u0000\u0186\u0187\u0001\u0000\u0000\u0000"+
+		"\u0187\u0188\u0005e\u0000\u0000\u0188\u018d\u0003\u0004\u0002\u0000\u0189"+
+		"\u018a\u0005;\u0000\u0000\u018a\u018b\u0005<\u0000\u0000\u018b\u018d\u0003"+
+		"\f\u0006\u0000\u018c\u017f\u0001\u0000\u0000\u0000\u018c\u0189\u0001\u0000"+
+		"\u0000\u0000\u018d1\u0001\u0000\u0000\u0000\u018e\u0193\u0005;\u0000\u0000"+
+		"\u018f\u0190\u0005a\u0000\u0000\u0190\u0192\u0005;\u0000\u0000\u0191\u018f"+
+		"\u0001\u0000\u0000\u0000\u0192\u0195\u0001\u0000\u0000\u0000\u0193\u0191"+
+		"\u0001\u0000\u0000\u0000\u0193\u0194\u0001\u0000\u0000\u0000\u01943\u0001"+
+		"\u0000\u0000\u0000\u0195\u0193\u0001\u0000\u0000\u0000+7FLU[f\u0097\u0099"+
+		"\u00a3\u00b2\u00b7\u00bb\u00bf\u00c6\u00d1\u00d9\u00df\u00e5\u00e9\u00ed"+
+		"\u00f2\u00fc\u0100\u010a\u0112\u0118\u011b\u0121\u0131\u0134\u0136\u013e"+
+		"\u014d\u0155\u0158\u0166\u0169\u0171\u017a\u0181\u0185\u018c\u0193";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {
