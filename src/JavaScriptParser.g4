@@ -73,24 +73,51 @@ expression
 // ============================================================================
 
 ifStmt
-    : IF LPAREN expression RPAREN statement (ELSE statement)?
+    : IF LPAREN expression RPAREN statement (ELSE statement)?              # IfElseStmt
     ;
 
-// Placeholder - expand with for, do-while, for-in, for-of
 loopStmt
-    : WHILE LPAREN expression RPAREN statement
+    : WHILE LPAREN expression RPAREN statement                          # WhileStmt
+    | DO statement WHILE LPAREN expression RPAREN SEMI?                 # DoWhileStmt
+    | FOR LPAREN forInit? SEMI expression? SEMI expression? RPAREN statement  # ClassicForStmt
+    | FOR LPAREN varKind? IDENTIFIER IN expression RPAREN statement     # ForInStmt
+    | FOR LPAREN varKind? IDENTIFIER OF expression RPAREN statement     # ForOfStmt
     ;
 
-// Placeholder - add case/default clauses
+forInit
+    : varKind IDENTIFIER (ASSIGN expression)? (COMMA IDENTIFIER (ASSIGN expression)?)* # ForVarDeclInit
+    | expression                                                        # ForExprInit
+    ;
+
+varKind
+    : VAR                                                               # VarKeyword
+    | LET                                                               # LetKeyword
+    | CONST                                                             # ConstKeyword
+    ;
+
 switchStmt
-    : SWITCH LPAREN expression RPAREN LBRACE RBRACE
+    : SWITCH LPAREN expression RPAREN LBRACE switchCase* defaultClause? RBRACE # SwitchBlockStmt
     ;
 
-// Placeholder - add optional catch param and finally block
+switchCase
+    : CASE expression COLON statement*                                  # SwitchCaseClause
+    ;
+
+defaultClause
+    : DEFAULT COLON statement*                                          # DefaultCaseClause
+    ;
+
 tryStmt
-    : TRY block CATCH LPAREN IDENTIFIER RPAREN block
+    : TRY block catchClause? finallyClause?                             # TryCatchStmt
     ;
 
+catchClause
+    : CATCH (LPAREN IDENTIFIER RPAREN)? block                           # CatchClauseBlock
+    ;
+
+finallyClause
+    : FINALLY block                                                     # FinallyClauseBlock
+    ;
 // ============================================================================
 // PART 4: Level 1 Access (a.b[0](1)), Objects, Arrays & Literals
 // Teammate 4: Edit only inside this section.
