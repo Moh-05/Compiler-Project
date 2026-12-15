@@ -67,6 +67,114 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitExprStmt(JavaScriptParser.ExprStmtContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code BitAndExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterBitAndExpr(JavaScriptParser.BitAndExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code BitAndExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitBitAndExpr(JavaScriptParser.BitAndExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code RelationalExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterRelationalExpr(JavaScriptParser.RelationalExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code RelationalExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitRelationalExpr(JavaScriptParser.RelationalExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code AccessExpression}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterAccessExpression(JavaScriptParser.AccessExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code AccessExpression}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitAccessExpression(JavaScriptParser.AccessExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code BitOrExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterBitOrExpr(JavaScriptParser.BitOrExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code BitOrExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitBitOrExpr(JavaScriptParser.BitOrExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code UnaryExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterUnaryExpr(JavaScriptParser.UnaryExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code UnaryExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitUnaryExpr(JavaScriptParser.UnaryExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LogicalAndExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterLogicalAndExpr(JavaScriptParser.LogicalAndExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LogicalAndExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitLogicalAndExpr(JavaScriptParser.LogicalAndExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NullishExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterNullishExpr(JavaScriptParser.NullishExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NullishExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitNullishExpr(JavaScriptParser.NullishExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code AssignExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterAssignExpr(JavaScriptParser.AssignExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code AssignExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitAssignExpr(JavaScriptParser.AssignExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PostfixExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPostfixExpr(JavaScriptParser.PostfixExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PostfixExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPostfixExpr(JavaScriptParser.PostfixExprContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code PowerExpr}
 	 * labeled alternative in {@link JavaScriptParser#expression}.
 	 * @param ctx the parse tree
@@ -115,42 +223,6 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitEqualityExpr(JavaScriptParser.EqualityExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code RelationalExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterRelationalExpr(JavaScriptParser.RelationalExprContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code RelationalExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitRelationalExpr(JavaScriptParser.RelationalExprContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code AccessExpression}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterAccessExpression(JavaScriptParser.AccessExpressionContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code AccessExpression}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitAccessExpression(JavaScriptParser.AccessExpressionContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code UnaryExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterUnaryExpr(JavaScriptParser.UnaryExprContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code UnaryExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitUnaryExpr(JavaScriptParser.UnaryExprContext ctx);
-	/**
 	 * Enter a parse tree produced by the {@code AddSubExpr}
 	 * labeled alternative in {@link JavaScriptParser#expression}.
 	 * @param ctx the parse tree
@@ -163,17 +235,29 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitAddSubExpr(JavaScriptParser.AddSubExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code LogicalAndExpr}
+	 * Enter a parse tree produced by the {@code ShiftExpr}
 	 * labeled alternative in {@link JavaScriptParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterLogicalAndExpr(JavaScriptParser.LogicalAndExprContext ctx);
+	void enterShiftExpr(JavaScriptParser.ShiftExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code LogicalAndExpr}
+	 * Exit a parse tree produced by the {@code ShiftExpr}
 	 * labeled alternative in {@link JavaScriptParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitLogicalAndExpr(JavaScriptParser.LogicalAndExprContext ctx);
+	void exitShiftExpr(JavaScriptParser.ShiftExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code BitXorExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterBitXorExpr(JavaScriptParser.BitXorExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code BitXorExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitBitXorExpr(JavaScriptParser.BitXorExprContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code TernaryExpr}
 	 * labeled alternative in {@link JavaScriptParser#expression}.
@@ -186,18 +270,6 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitTernaryExpr(JavaScriptParser.TernaryExprContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code AssignExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterAssignExpr(JavaScriptParser.AssignExprContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code AssignExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitAssignExpr(JavaScriptParser.AssignExprContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link JavaScriptParser#ifStmt}.
 	 * @param ctx the parse tree
