@@ -51,25 +51,51 @@ exprStmt
 // Use <assoc=right> on right-associative operators (**, unary, ?:, =).
 // ============================================================================
 
+// كل سطر أقوى من يلي تحته (الأقوى فوق، الأضعف تحت)
+// <assoc=right> = بتتنفذ من اليمين لليسار
 expression
+    // Level 1: a.b, a[0], f(x)  (Part 4)
     : accessExpr                                                           # AccessExpression
-    // ========================================================================
-    // EDITED BY DARK ME (aka Ibrahim) - Added AWAIT to the unary operators.
-    // ========================================================================
-    | <assoc=right> op=(NOT | BIT_NOT | PLUS | MINUS | TYPEOF | AWAIT) expression # UnaryExpr
+    // Level 2: x++  x--
+    | expression op=(INCREMENT | DECREMENT)                                # PostfixExpr
+    // Level 3: ++x --x !x ~x +x -x typeof void delete await
+    | <assoc=right> op=(INCREMENT | DECREMENT | NOT | BIT_NOT | PLUS | MINUS
+                        | TYPEOF | VOID | DELETE | AWAIT) expression       # UnaryExpr
+    // Level 4: 2 ** 3 ** 2 = 2 ** 9 = 512 (من اليمين)
     | <assoc=right> expression EXP expression                              # PowerExpr
+    // Level 5: * / %
     | expression op=(MULT | DIV | MOD) expression                          # MulDivExpr
+    // Level 6: + -
     | expression op=(PLUS | MINUS) expression                              # AddSubExpr
-    | expression op=(LT | GT | LTE | GTE) expression                       # RelationalExpr
+    // Level 7: << >> >>>
+    | expression op=(LSHIFT | RSHIFT | URSHIFT) expression                 # ShiftExpr
+    // Level 8: < > <= >= in instanceof
+    | expression op=(LT | GT | LTE | GTE | IN | INSTANCEOF) expression     # RelationalExpr
+    // Level 9: == != === !==
     | expression op=(EQ | NEQ | STRICT_EQ | STRICT_NEQ) expression         # EqualityExpr
+    // Level 10: &
+    | expression BIT_AND expression                                        # BitAndExpr
+    // Level 11: ^
+    | expression BIT_XOR expression                                        # BitXorExpr
+    // Level 12: |
+    | expression BIT_OR expression                                         # BitOrExpr
+    // Level 13: &&
     | expression AND expression                                            # LogicalAndExpr
-    | expression op=(OR | NULLISH) expression                              # LogicalOrExpr
+    // Level 14: ||
+    | expression OR expression                                             # LogicalOrExpr
+    // Level 15: ??
+    | expression NULLISH expression                                        # NullishExpr
+    // Level 16: cond ? a : b (من اليمين)
     | <assoc=right> expression QUESTION expression COLON expression        # TernaryExpr
-    | <assoc=right> IDENTIFIER ASSIGN expression                           # AssignExpr
-    // ========================================================================
-    // EDITED BY DARK ME (aka Ibrahim) - Enabled yield and yield* via Part 5.
-    // ========================================================================
+    // Level 17: = += -= *= /= %= (من اليمين: a = b = 5)
+    // اليسار expression لحتى يقبل a.b = 1 و arr[0] = 2
+    | <assoc=right> expression op=(ASSIGN | PLUS_ASSIGN | MINUS_ASSIGN
+                                   | MULT_ASSIGN | DIV_ASSIGN | MOD_ASSIGN)
+                    expression                                             # AssignExpr
+    // ------------------------------------------------------------------------
+    // EDITED BY DARK ME (aka Ibrahim) - Connect Part 5 yield and yield*.
     | yieldExpr                                                            # YieldExpression
+    // ------------------------------------------------------------------------
     ;
 
 // ============================================================================
@@ -80,24 +106,51 @@ expression
 // ============================================================================
 
 ifStmt
-    : IF LPAREN expression RPAREN statement (ELSE statement)?
+    : IF LPAREN expression RPAREN statement (ELSE statement)?              # IfElseStmt
     ;
 
-// Placeholder - expand with for, do-while, for-in, for-of
 loopStmt
-    : WHILE LPAREN expression RPAREN statement
+    : WHILE LPAREN expression RPAREN statement                          # WhileStmt
+    | DO statement WHILE LPAREN expression RPAREN SEMI?                 # DoWhileStmt
+    | FOR LPAREN forInit? SEMI expression? SEMI expression? RPAREN statement  # ClassicForStmt
+    | FOR LPAREN varKind? IDENTIFIER IN expression RPAREN statement     # ForInStmt
+    | FOR LPAREN varKind? IDENTIFIER OF expression RPAREN statement     # ForOfStmt
     ;
 
-// Placeholder - add case/default clauses
+forInit
+    : varKind IDENTIFIER (ASSIGN expression)? (COMMA IDENTIFIER (ASSIGN expression)?)* # ForVarDeclInit
+    | expression                                                        # ForExprInit
+    ;
+
+varKind
+    : VAR                                                               # VarKeyword
+    | LET                                                               # LetKeyword
+    | CONST                                                             # ConstKeyword
+    ;
+
 switchStmt
-    : SWITCH LPAREN expression RPAREN LBRACE RBRACE
+    : SWITCH LPAREN expression RPAREN LBRACE switchCase* defaultClause? RBRACE # SwitchBlockStmt
     ;
 
-// Placeholder - add optional catch param and finally block
+switchCase
+    : CASE expression COLON statement*                                  # SwitchCaseClause
+    ;
+
+defaultClause
+    : DEFAULT COLON statement*                                          # DefaultCaseClause
+    ;
+
 tryStmt
-    : TRY block CATCH LPAREN IDENTIFIER RPAREN block
+    : TRY block catchClause? finallyClause?                             # TryCatchStmt
     ;
 
+catchClause
+    : CATCH (LPAREN IDENTIFIER RPAREN)? block                           # CatchClauseBlock
+    ;
+
+finallyClause
+    : FINALLY block                                                     # FinallyClauseBlock
+    ;
 // ============================================================================
 // PART 4: Level 1 Access (a.b[0](1)), Objects, Arrays & Literals
 // Teammate 4: Edit only inside this section.
