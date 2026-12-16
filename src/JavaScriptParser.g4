@@ -155,18 +155,41 @@ finallyClause
     : FINALLY block                                                     # FinallyClauseBlock
     ;
 // ============================================================================
-// PART 4: Level 1 Access (a.b[0](1)), Objects, Arrays & Literals
-// Teammate 4: Edit only inside this section.
-// Add: new calls, spread (...arr), full object pairs (computed/method keys),
-// and check {} (object vs block) ambiguity cases.
+// PART 4: Level 1 access, constructors, arrays, objects and literals
 // ============================================================================
 
+// Read suffixes in source order. Each step applies to the result of the last.
 accessExpr
-    : primaryExpr (DOT IDENTIFIER | LBRACK expression RBRACK | LPAREN argList? RPAREN)*
+    : (constructorExpr | primaryExpr) accessSuffix*
+    ;
+
+accessSuffix
+    : memberSuffix                                                         # PropertyAccess
+    | arguments                                                            # CallAccess
+    ;
+
+memberSuffix
+    : DOT identifierName                                                   # DotAccess
+    | LBRACK expression RBRACK                                             # IndexAccess
+    ;
+
+// In new ns.Foo(1).bar(), only (1) belongs to the constructor.
+// A call on a constructor's result belongs to the outer access chain.
+constructorExpr
+    : NEW (constructorExpr | primaryExpr) memberSuffix* arguments?
+    ;
+
+arguments
+    : LPAREN argList? RPAREN
     ;
 
 argList
-    : expression (COMMA expression)*
+    : argument (COMMA argument)* COMMA?
+    ;
+
+argument
+    : ELLIPSIS expression                                                  # SpreadArgument
+    | expression                                                           # ValueArgument
     ;
 
 primaryExpr
@@ -175,20 +198,55 @@ primaryExpr
     | arrayLiteral                                                         # ArrayExpr
     | objectLiteral                                                        # ObjectExpr
     | templateLiteral                                                      # TemplateExpr
+    | THIS                                                                 # ThisExpr
     | IDENTIFIER                                                           # IdExpr
-    | (INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER)        # NumberExpr
+    | (INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER)         # NumberExpr
     | STRING                                                               # StringExpr
     | (TRUE | FALSE | NULL_LITERAL | UNDEFINED)                            # LiteralExpr
     ;
 
+// Every iteration consumes a comma, even for empty slots such as [,,x,].
 arrayLiteral
-    : LBRACK (expression (COMMA expression)*)? RBRACK
+    : LBRACK (arrayElement? COMMA)* arrayElement? RBRACK
     ;
 
+arrayElement
+    : ELLIPSIS expression                                                  # SpreadElement
+    | expression                                                           # ValueElement
+    ;
+
+// At statement start {} is a block (Part 1). Use ({}) for an object
+// expression there. After '=' or 'return', {} is already in expression context.
 objectLiteral
-    : LBRACE (IDENTIFIER COLON expression (COMMA IDENTIFIER COLON expression)*)? RBRACE
+    : LBRACE (objectProperty (COMMA objectProperty)* COMMA?)? RBRACE
     ;
 
+objectProperty
+    : ELLIPSIS expression                                                  # SpreadProperty
+    | propertyName LPAREN paramList? RPAREN block                          # MethodProperty
+    | propertyName COLON expression                                        # KeyValueProperty
+    | IDENTIFIER                                                           # ShorthandProperty
+    ;
+
+propertyName
+    : LBRACK expression RBRACK                                             # ComputedKey
+    | identifierName                                                       # NamedKey
+    | STRING                                                               # StringKey
+    | (INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER)         # NumericKey
+    ;
+
+// Keywords are legal property names (obj.default, {class: 1}).
+identifierName
+    : IDENTIFIER | AWAIT | BREAK | CASE | CATCH | CLASS | CONST | CONTINUE
+    | DEBUGGER | DEFAULT | DELETE | DO | ELSE | EXPORT | EXTENDS | FINALLY
+    | FOR | FUNCTION | IF | IMPORT | IN | OF | INSTANCEOF | NEW | RETURN
+    | SUPER | SWITCH | THIS | THROW | TRY | TYPEOF | VAR | VOID | WHILE
+    | WITH | YIELD | LET | STATIC | IMPLEMENTS | INTERFACE | PACKAGE
+    | PRIVATE | PROTECTED | PUBLIC | ASYNC | NULL_LITERAL | UNDEFINED
+    | TRUE | FALSE
+    ;
+
+// The shared lexer delivers each interpolation as one TEMPLATE_INTERP token.
 templateLiteral
     : TEMPLATE_START (TEMPLATE_CHARS | TEMPLATE_INTERP)* TEMPLATE_END
     ;
