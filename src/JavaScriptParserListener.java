@@ -727,6 +727,74 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitAccessExpr(JavaScriptParser.AccessExprContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code PropertyAccess}
+	 * labeled alternative in {@link JavaScriptParser#accessSuffix}.
+	 * @param ctx the parse tree
+	 */
+	void enterPropertyAccess(JavaScriptParser.PropertyAccessContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PropertyAccess}
+	 * labeled alternative in {@link JavaScriptParser#accessSuffix}.
+	 * @param ctx the parse tree
+	 */
+	void exitPropertyAccess(JavaScriptParser.PropertyAccessContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code CallAccess}
+	 * labeled alternative in {@link JavaScriptParser#accessSuffix}.
+	 * @param ctx the parse tree
+	 */
+	void enterCallAccess(JavaScriptParser.CallAccessContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code CallAccess}
+	 * labeled alternative in {@link JavaScriptParser#accessSuffix}.
+	 * @param ctx the parse tree
+	 */
+	void exitCallAccess(JavaScriptParser.CallAccessContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code DotAccess}
+	 * labeled alternative in {@link JavaScriptParser#memberSuffix}.
+	 * @param ctx the parse tree
+	 */
+	void enterDotAccess(JavaScriptParser.DotAccessContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code DotAccess}
+	 * labeled alternative in {@link JavaScriptParser#memberSuffix}.
+	 * @param ctx the parse tree
+	 */
+	void exitDotAccess(JavaScriptParser.DotAccessContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code IndexAccess}
+	 * labeled alternative in {@link JavaScriptParser#memberSuffix}.
+	 * @param ctx the parse tree
+	 */
+	void enterIndexAccess(JavaScriptParser.IndexAccessContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code IndexAccess}
+	 * labeled alternative in {@link JavaScriptParser#memberSuffix}.
+	 * @param ctx the parse tree
+	 */
+	void exitIndexAccess(JavaScriptParser.IndexAccessContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaScriptParser#constructorExpr}.
+	 * @param ctx the parse tree
+	 */
+	void enterConstructorExpr(JavaScriptParser.ConstructorExprContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaScriptParser#constructorExpr}.
+	 * @param ctx the parse tree
+	 */
+	void exitConstructorExpr(JavaScriptParser.ConstructorExprContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaScriptParser#arguments}.
+	 * @param ctx the parse tree
+	 */
+	void enterArguments(JavaScriptParser.ArgumentsContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaScriptParser#arguments}.
+	 * @param ctx the parse tree
+	 */
+	void exitArguments(JavaScriptParser.ArgumentsContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link JavaScriptParser#argList}.
 	 * @param ctx the parse tree
 	 */
@@ -736,6 +804,30 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitArgList(JavaScriptParser.ArgListContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SpreadArgument}
+	 * labeled alternative in {@link JavaScriptParser#argument}.
+	 * @param ctx the parse tree
+	 */
+	void enterSpreadArgument(JavaScriptParser.SpreadArgumentContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SpreadArgument}
+	 * labeled alternative in {@link JavaScriptParser#argument}.
+	 * @param ctx the parse tree
+	 */
+	void exitSpreadArgument(JavaScriptParser.SpreadArgumentContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ValueArgument}
+	 * labeled alternative in {@link JavaScriptParser#argument}.
+	 * @param ctx the parse tree
+	 */
+	void enterValueArgument(JavaScriptParser.ValueArgumentContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ValueArgument}
+	 * labeled alternative in {@link JavaScriptParser#argument}.
+	 * @param ctx the parse tree
+	 */
+	void exitValueArgument(JavaScriptParser.ValueArgumentContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code ParenExpr}
 	 * labeled alternative in {@link JavaScriptParser#primaryExpr}.
@@ -797,6 +889,18 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitTemplateExpr(JavaScriptParser.TemplateExprContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code ThisExpr}
+	 * labeled alternative in {@link JavaScriptParser#primaryExpr}.
+	 * @param ctx the parse tree
+	 */
+	void enterThisExpr(JavaScriptParser.ThisExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ThisExpr}
+	 * labeled alternative in {@link JavaScriptParser#primaryExpr}.
+	 * @param ctx the parse tree
+	 */
+	void exitThisExpr(JavaScriptParser.ThisExprContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code IdExpr}
 	 * labeled alternative in {@link JavaScriptParser#primaryExpr}.
 	 * @param ctx the parse tree
@@ -855,6 +959,30 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitArrayLiteral(JavaScriptParser.ArrayLiteralContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code SpreadElement}
+	 * labeled alternative in {@link JavaScriptParser#arrayElement}.
+	 * @param ctx the parse tree
+	 */
+	void enterSpreadElement(JavaScriptParser.SpreadElementContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SpreadElement}
+	 * labeled alternative in {@link JavaScriptParser#arrayElement}.
+	 * @param ctx the parse tree
+	 */
+	void exitSpreadElement(JavaScriptParser.SpreadElementContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ValueElement}
+	 * labeled alternative in {@link JavaScriptParser#arrayElement}.
+	 * @param ctx the parse tree
+	 */
+	void enterValueElement(JavaScriptParser.ValueElementContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ValueElement}
+	 * labeled alternative in {@link JavaScriptParser#arrayElement}.
+	 * @param ctx the parse tree
+	 */
+	void exitValueElement(JavaScriptParser.ValueElementContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link JavaScriptParser#objectLiteral}.
 	 * @param ctx the parse tree
 	 */
@@ -864,6 +992,112 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitObjectLiteral(JavaScriptParser.ObjectLiteralContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SpreadProperty}
+	 * labeled alternative in {@link JavaScriptParser#objectProperty}.
+	 * @param ctx the parse tree
+	 */
+	void enterSpreadProperty(JavaScriptParser.SpreadPropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SpreadProperty}
+	 * labeled alternative in {@link JavaScriptParser#objectProperty}.
+	 * @param ctx the parse tree
+	 */
+	void exitSpreadProperty(JavaScriptParser.SpreadPropertyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code MethodProperty}
+	 * labeled alternative in {@link JavaScriptParser#objectProperty}.
+	 * @param ctx the parse tree
+	 */
+	void enterMethodProperty(JavaScriptParser.MethodPropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code MethodProperty}
+	 * labeled alternative in {@link JavaScriptParser#objectProperty}.
+	 * @param ctx the parse tree
+	 */
+	void exitMethodProperty(JavaScriptParser.MethodPropertyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code KeyValueProperty}
+	 * labeled alternative in {@link JavaScriptParser#objectProperty}.
+	 * @param ctx the parse tree
+	 */
+	void enterKeyValueProperty(JavaScriptParser.KeyValuePropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code KeyValueProperty}
+	 * labeled alternative in {@link JavaScriptParser#objectProperty}.
+	 * @param ctx the parse tree
+	 */
+	void exitKeyValueProperty(JavaScriptParser.KeyValuePropertyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ShorthandProperty}
+	 * labeled alternative in {@link JavaScriptParser#objectProperty}.
+	 * @param ctx the parse tree
+	 */
+	void enterShorthandProperty(JavaScriptParser.ShorthandPropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ShorthandProperty}
+	 * labeled alternative in {@link JavaScriptParser#objectProperty}.
+	 * @param ctx the parse tree
+	 */
+	void exitShorthandProperty(JavaScriptParser.ShorthandPropertyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ComputedKey}
+	 * labeled alternative in {@link JavaScriptParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void enterComputedKey(JavaScriptParser.ComputedKeyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ComputedKey}
+	 * labeled alternative in {@link JavaScriptParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void exitComputedKey(JavaScriptParser.ComputedKeyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NamedKey}
+	 * labeled alternative in {@link JavaScriptParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void enterNamedKey(JavaScriptParser.NamedKeyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NamedKey}
+	 * labeled alternative in {@link JavaScriptParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void exitNamedKey(JavaScriptParser.NamedKeyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code StringKey}
+	 * labeled alternative in {@link JavaScriptParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void enterStringKey(JavaScriptParser.StringKeyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code StringKey}
+	 * labeled alternative in {@link JavaScriptParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void exitStringKey(JavaScriptParser.StringKeyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NumericKey}
+	 * labeled alternative in {@link JavaScriptParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void enterNumericKey(JavaScriptParser.NumericKeyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NumericKey}
+	 * labeled alternative in {@link JavaScriptParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void exitNumericKey(JavaScriptParser.NumericKeyContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaScriptParser#identifierName}.
+	 * @param ctx the parse tree
+	 */
+	void enterIdentifierName(JavaScriptParser.IdentifierNameContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaScriptParser#identifierName}.
+	 * @param ctx the parse tree
+	 */
+	void exitIdentifierName(JavaScriptParser.IdentifierNameContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link JavaScriptParser#templateLiteral}.
 	 * @param ctx the parse tree
