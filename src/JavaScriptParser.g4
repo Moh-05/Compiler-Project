@@ -6,8 +6,7 @@ options {
 
 // ============================================================================
 // PART 1: Core Skeleton, Program Entry & Basic Statements
-// Teammate 1: Edit only inside this section.
-// Add: multi-var (let a = 1, b = 2;), break, continue, throw, debugger
+// (Mohamad)
 // ============================================================================
 
 program
@@ -15,28 +14,58 @@ program
     ;
 
 statement
-    : block                 // Part 1
-    | varDecl               // Part 1
-    | returnStmt            // Part 1
-    | ifStmt                // Part 3
-    | loopStmt              // Part 3
-    | switchStmt            // Part 3
-    | tryStmt               // Part 3
-    | functionDecl          // Part 5
-    | exprStmt              // Part 1
-    | SEMI                  // Empty statement
+    : block                 # BlockStmt
+    | varDecl               # VarDeclStmt
+    | returnStmt            # ReturnStmtRule
+    | breakStmt             # BreakStmtRule
+    | continueStmt          # ContinueStmtRule
+    | throwStmt             # ThrowStmtRule
+    | debuggerStmt          # DebuggerStmtRule
+    | ifStmt                # IfStmtRule
+    | loopStmt              # LoopStmtRule
+    | switchStmt            # SwitchStmtRule
+    | tryStmt               # TryStmtRule
+    | functionDecl          # FunctionDeclRule
+    | labeledStmt           # LabeledStmtRule
+    | exprStmt              # ExprStmtRule
+    | SEMI                  # EmptyStmt
     ;
 
 block
     : LBRACE statement* RBRACE
     ;
 
+// Supports single or comma-separated variables: let a = 1, b, c = 3;
 varDecl
-    : (LET | CONST | VAR) IDENTIFIER (ASSIGN expression)? SEMI
+    : (LET | CONST | VAR) varDeclarator (COMMA varDeclarator)* SEMI
+    ;
+
+varDeclarator
+    : IDENTIFIER (ASSIGN expression)?
     ;
 
 returnStmt
     : RETURN expression? SEMI
+    ;
+
+breakStmt
+    : BREAK IDENTIFIER? SEMI
+    ;
+
+continueStmt
+    : CONTINUE IDENTIFIER? SEMI
+    ;
+
+throwStmt
+    : THROW expression SEMI
+    ;
+
+debuggerStmt
+    : DEBUGGER SEMI
+    ;
+
+labeledStmt
+    : IDENTIFIER COLON statement
     ;
 
 exprStmt

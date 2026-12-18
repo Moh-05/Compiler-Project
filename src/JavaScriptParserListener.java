@@ -17,15 +17,185 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitProgram(JavaScriptParser.ProgramContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JavaScriptParser#statement}.
+	 * Enter a parse tree produced by the {@code BlockStmt}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterStatement(JavaScriptParser.StatementContext ctx);
+	void enterBlockStmt(JavaScriptParser.BlockStmtContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JavaScriptParser#statement}.
+	 * Exit a parse tree produced by the {@code BlockStmt}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitStatement(JavaScriptParser.StatementContext ctx);
+	void exitBlockStmt(JavaScriptParser.BlockStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code VarDeclStmt}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterVarDeclStmt(JavaScriptParser.VarDeclStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code VarDeclStmt}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitVarDeclStmt(JavaScriptParser.VarDeclStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ReturnStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterReturnStmtRule(JavaScriptParser.ReturnStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ReturnStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitReturnStmtRule(JavaScriptParser.ReturnStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code BreakStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterBreakStmtRule(JavaScriptParser.BreakStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code BreakStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitBreakStmtRule(JavaScriptParser.BreakStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ContinueStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterContinueStmtRule(JavaScriptParser.ContinueStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ContinueStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitContinueStmtRule(JavaScriptParser.ContinueStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ThrowStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterThrowStmtRule(JavaScriptParser.ThrowStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ThrowStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitThrowStmtRule(JavaScriptParser.ThrowStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code DebuggerStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterDebuggerStmtRule(JavaScriptParser.DebuggerStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code DebuggerStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitDebuggerStmtRule(JavaScriptParser.DebuggerStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code IfStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterIfStmtRule(JavaScriptParser.IfStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code IfStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitIfStmtRule(JavaScriptParser.IfStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LoopStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterLoopStmtRule(JavaScriptParser.LoopStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LoopStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitLoopStmtRule(JavaScriptParser.LoopStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SwitchStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitchStmtRule(JavaScriptParser.SwitchStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SwitchStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitchStmtRule(JavaScriptParser.SwitchStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code TryStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterTryStmtRule(JavaScriptParser.TryStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code TryStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitTryStmtRule(JavaScriptParser.TryStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code FunctionDeclRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterFunctionDeclRule(JavaScriptParser.FunctionDeclRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code FunctionDeclRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitFunctionDeclRule(JavaScriptParser.FunctionDeclRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LabeledStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterLabeledStmtRule(JavaScriptParser.LabeledStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LabeledStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitLabeledStmtRule(JavaScriptParser.LabeledStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ExprStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterExprStmtRule(JavaScriptParser.ExprStmtRuleContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ExprStmtRule}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitExprStmtRule(JavaScriptParser.ExprStmtRuleContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code EmptyStmt}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterEmptyStmt(JavaScriptParser.EmptyStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code EmptyStmt}
+	 * labeled alternative in {@link JavaScriptParser#statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitEmptyStmt(JavaScriptParser.EmptyStmtContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link JavaScriptParser#block}.
 	 * @param ctx the parse tree
@@ -47,6 +217,16 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitVarDecl(JavaScriptParser.VarDeclContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link JavaScriptParser#varDeclarator}.
+	 * @param ctx the parse tree
+	 */
+	void enterVarDeclarator(JavaScriptParser.VarDeclaratorContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaScriptParser#varDeclarator}.
+	 * @param ctx the parse tree
+	 */
+	void exitVarDeclarator(JavaScriptParser.VarDeclaratorContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link JavaScriptParser#returnStmt}.
 	 * @param ctx the parse tree
 	 */
@@ -56,6 +236,56 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitReturnStmt(JavaScriptParser.ReturnStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaScriptParser#breakStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterBreakStmt(JavaScriptParser.BreakStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaScriptParser#breakStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitBreakStmt(JavaScriptParser.BreakStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaScriptParser#continueStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterContinueStmt(JavaScriptParser.ContinueStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaScriptParser#continueStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitContinueStmt(JavaScriptParser.ContinueStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaScriptParser#throwStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterThrowStmt(JavaScriptParser.ThrowStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaScriptParser#throwStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitThrowStmt(JavaScriptParser.ThrowStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaScriptParser#debuggerStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterDebuggerStmt(JavaScriptParser.DebuggerStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaScriptParser#debuggerStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitDebuggerStmt(JavaScriptParser.DebuggerStmtContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaScriptParser#labeledStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterLabeledStmt(JavaScriptParser.LabeledStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaScriptParser#labeledStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitLabeledStmt(JavaScriptParser.LabeledStmtContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link JavaScriptParser#exprStmt}.
 	 * @param ctx the parse tree
