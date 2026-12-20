@@ -1,12 +1,12 @@
 lexer grammar JavaScriptLexer;
 
-// 1. Comments & Whitespace
+
 
 LINE_COMMENT: '//' ~[\r\n]* -> skip;
 BLOCK_COMMENT: '/*' .*? '*/' -> skip;
 WS: [ \t\r\n]+ -> skip;
 
-// 2. Reserved Keywords (ECMAScript 2025)
+
 
 AWAIT: 'await';
 BREAK: 'break';
@@ -44,7 +44,7 @@ WHILE: 'while';
 WITH: 'with';
 YIELD: 'yield';
 
-// Strict Mode Keywords
+
 LET: 'let';
 STATIC: 'static';
 IMPLEMENTS: 'implements';
@@ -54,14 +54,14 @@ PRIVATE: 'private';
 PROTECTED: 'protected';
 PUBLIC: 'public';
 
-// Contextual Keywords & Literals
+
 ASYNC: 'async';
 NULL_LITERAL: 'null';
 UNDEFINED: 'undefined';
 TRUE: 'true';
 FALSE: 'false';
 
-// 3. Numeric Literals (Hex, Octal, Binary, Floats, Integers)
+
 
 HEX_NUMBER: '0' [xX] [0-9a-fA-F] ('_'? [0-9a-fA-F])*;
 
@@ -80,20 +80,20 @@ fragment DIGIT_SEQUENCE: [0-9] ('_'? [0-9])*;
 
 fragment E: [eE];
 
-// 4. String Literals (Escape Sequences & Line Continuation)
+
 
 STRING:
 	'"' (~["\\\r\n] | '\\' ('\r\n' | '\r' | '\n') | '\\' .)* '"'
 	| '\'' (~['\\\r\n] | '\\' ('\r\n' | '\r' | '\n') | '\\' .)* '\'';
 
-// Template Literal Entry (Triggers TEMPLATE_MODE)
+
 TEMPLATE_START: '`' -> pushMode(TEMPLATE_MODE);
 
-// 5. Identifiers (Must be placed AFTER Keywords)
+
 
 IDENTIFIER: [a-zA-Z_$] [a-zA-Z0-9_$]*;
 
-// 6. Operators & Punctuators (Ordered by Longest Match First)
+
 
 ARROW: '=>';
 STRICT_EQ: '===';
@@ -103,7 +103,7 @@ NEQ: '!=';
 GTE: '>=';
 LTE: '<=';
 
-// Shift operators (before GT / LT)
+
 URSHIFT: '>>>';
 RSHIFT: '>>';
 LSHIFT: '<<';
@@ -151,7 +151,6 @@ RBRACE: '}';
 LBRACK: '[';
 RBRACK: ']';
 
-// 7. Lexical Error Catchers (Fallback for invalid syntax)
 
 UNCLOSED_STRING:
 	'"' (~["\\\r\n] | '\\' .)*
@@ -161,7 +160,7 @@ UNCLOSED_BLOCK_COMMENT: '/*' ( ~[*] | '*' ~[/])* EOF;
 
 UNEXPECTED_CHAR: .;
 
-// 8. TEMPLATE_MODE (Lexer Mode for Template Literals `... ${expr} ...`)
+
 
 mode TEMPLATE_MODE;
 

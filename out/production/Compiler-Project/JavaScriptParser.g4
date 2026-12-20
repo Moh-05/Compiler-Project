@@ -6,8 +6,6 @@ options {
 
 // ============================================================================
 // PART 1: Core Skeleton, Program Entry & Basic Statements
-// Teammate 1: Edit only inside this section.
-// Add: multi-var (let a = 1, b = 2;), break, continue, throw, debugger
 // ============================================================================
 
 program
@@ -15,28 +13,58 @@ program
     ;
 
 statement
-    : block                 // Part 1
-    | varDecl               // Part 1
-    | returnStmt            // Part 1
-    | ifStmt                // Part 3
-    | loopStmt              // Part 3
-    | switchStmt            // Part 3
-    | tryStmt               // Part 3
-    | functionDecl          // Part 5
-    | exprStmt              // Part 1
-    | SEMI                  // Empty statement
+    : block                 # BlockStmt
+    | varDecl               # VarDeclStmt
+    | returnStmt            # ReturnStmtRule
+    | breakStmt             # BreakStmtRule
+    | continueStmt          # ContinueStmtRule
+    | throwStmt             # ThrowStmtRule
+    | debuggerStmt          # DebuggerStmtRule
+    | ifStmt                # IfStmtRule
+    | loopStmt              # LoopStmtRule
+    | switchStmt            # SwitchStmtRule
+    | tryStmt               # TryStmtRule
+    | functionDecl          # FunctionDeclRule
+    | labeledStmt           # LabeledStmtRule
+    | exprStmt              # ExprStmtRule
+    | SEMI                  # EmptyStmt
     ;
 
 block
     : LBRACE statement* RBRACE
     ;
 
+
 varDecl
-    : (LET | CONST | VAR) IDENTIFIER (ASSIGN expression)? SEMI
+    : (LET | CONST | VAR) varDeclarator (COMMA varDeclarator)* SEMI
+    ;
+
+varDeclarator
+    : IDENTIFIER (ASSIGN expression)?
     ;
 
 returnStmt
     : RETURN expression? SEMI
+    ;
+
+breakStmt
+    : BREAK IDENTIFIER? SEMI
+    ;
+
+continueStmt
+    : CONTINUE IDENTIFIER? SEMI
+    ;
+
+throwStmt
+    : THROW expression SEMI
+    ;
+
+debuggerStmt
+    : DEBUGGER SEMI
+    ;
+
+labeledStmt
+    : IDENTIFIER COLON statement
     ;
 
 exprStmt
@@ -45,31 +73,50 @@ exprStmt
 
 // ============================================================================
 // PART 2: Expressions, Precedence & Associativity (Levels 2 - 12)
-// Teammate 2: Edit only inside this section.
-// Order = Strongest (top) to Weakest (bottom).
-// Add missing operators: ++/--, < <= > >=, += -= *= /= %=, ?: ternary, etc.
-// Use <assoc=right> on right-associative operators (**, unary, ?:, =).
 // ============================================================================
 
 expression
+
     : accessExpr                                                           # AccessExpression
-    | <assoc=right> op=(NOT | BIT_NOT | PLUS | MINUS | TYPEOF) expression  # UnaryExpr
+
+    | expression op=(INCREMENT | DECREMENT)                                # PostfixExpr
+
+    | <assoc=right> op=(INCREMENT | DECREMENT | NOT | BIT_NOT | PLUS | MINUS
+                        | TYPEOF | VOID | DELETE | AWAIT) expression       # UnaryExpr
+
     | <assoc=right> expression EXP expression                              # PowerExpr
+
     | expression op=(MULT | DIV | MOD) expression                          # MulDivExpr
+
     | expression op=(PLUS | MINUS) expression                              # AddSubExpr
-    | expression op=(LT | GT | LTE | GTE) expression                       # RelationalExpr
+
+    | expression op=(LSHIFT | RSHIFT | URSHIFT) expression                 # ShiftExpr
+
+    | expression op=(LT | GT | LTE | GTE | IN | INSTANCEOF) expression     # RelationalExpr
+
     | expression op=(EQ | NEQ | STRICT_EQ | STRICT_NEQ) expression         # EqualityExpr
+
+    | expression BIT_AND expression                                        # BitAndExpr
+
+    | expression BIT_XOR expression                                        # BitXorExpr
+
+    | expression BIT_OR expression                                         # BitOrExpr
+
     | expression AND expression                                            # LogicalAndExpr
-    | expression op=(OR | NULLISH) expression                              # LogicalOrExpr
+
+    | expression op=(OR | NULLISH) expression                              # LogicalOrNullishExpr
+
     | <assoc=right> expression QUESTION expression COLON expression        # TernaryExpr
-    | <assoc=right> IDENTIFIER ASSIGN expression                           # AssignExpr
+
+    | <assoc=right> expression op=(ASSIGN | PLUS_ASSIGN | MINUS_ASSIGN
+                                   | MULT_ASSIGN | DIV_ASSIGN | MOD_ASSIGN)
+                    expression                                             # AssignExpr
+    | yieldExpr                                                            # YieldExpression
+
     ;
 
 // ============================================================================
 // PART 3: Control Flow & Error Handling Statements
-// Teammate 3: Edit only inside this section.
-// Replace placeholders with full rules: if/else, while, do-while, for,
-// for-in, for-of, switch/case/default, try/catch/finally.
 // ============================================================================
 
 ifStmt
@@ -79,59 +126,80 @@ ifStmt
 loopStmt
     : WHILE LPAREN expression RPAREN statement                          # WhileStmt
     | DO statement WHILE LPAREN expression RPAREN SEMI?                 # DoWhileStmt
-    | FOR LPAREN forInit? SEMI expression? SEMI expression? RPAREN statement  # ForStmt
+    | FOR LPAREN forInit? SEMI expression? SEMI expression? RPAREN statement  # ClassicForStmt
     | FOR LPAREN varKind? IDENTIFIER IN expression RPAREN statement     # ForInStmt
     | FOR LPAREN varKind? IDENTIFIER OF expression RPAREN statement     # ForOfStmt
     ;
 
 forInit
-    : varKind IDENTIFIER ASSIGN expression (COMMA IDENTIFIER ASSIGN expression)*
-    | expression
+    : varKind IDENTIFIER (ASSIGN expression)? (COMMA IDENTIFIER (ASSIGN expression)?)* # ForVarDeclInit
+    | expression                                                        # ForExprInit
     ;
 
 varKind
-    : VAR
-    | LET
-    | CONST
+    : VAR                                                               # VarKeyword
+    | LET                                                               # LetKeyword
+    | CONST                                                             # ConstKeyword
     ;
 
 switchStmt
-    : SWITCH LPAREN expression RPAREN LBRACE switchCase* defaultClause? RBRACE
+    : SWITCH LPAREN expression RPAREN
+      LBRACE (switchCase | defaultClause)* RBRACE                       # SwitchBlockStmt
     ;
 
 switchCase
-    : CASE expression COLON statement*                                  # CaseClause
+    : CASE expression COLON statement*                                  # SwitchCaseClause
     ;
 
 defaultClause
-    : DEFAULT COLON statement*
+    : DEFAULT COLON statement*                                          # DefaultCaseClause
     ;
 
 tryStmt
-    : TRY block catchClause? finallyClause?
+    : TRY block (catchClause finallyClause? | finallyClause)                             # TryCatchStmt
     ;
 
 catchClause
-    : CATCH (LPAREN IDENTIFIER RPAREN)? block                           # CatchBlock
+    : CATCH (LPAREN IDENTIFIER RPAREN)? block                           # CatchClauseBlock
     ;
 
 finallyClause
-    : FINALLY block                                                     # FinallyBlock
+    : FINALLY block                                                     # FinallyClauseBlock
     ;
-
 // ============================================================================
-// PART 4: Level 1 Access (a.b[0](1)), Objects, Arrays & Literals
-// Teammate 4: Edit only inside this section.
-// Add: new calls, spread (...arr), full object pairs (computed/method keys),
-// and check {} (object vs block) ambiguity cases.
+// PART 4: Level 1 access, constructors, arrays, objects and literals
 // ============================================================================
 
 accessExpr
-    : primaryExpr (DOT IDENTIFIER | LBRACK expression RBRACK | LPAREN argList? RPAREN)*
+    : (constructorExpr | primaryExpr) accessSuffix*
+    ;
+
+accessSuffix
+    : memberSuffix                                                         # PropertyAccess
+    | arguments                                                            # CallAccess
+    ;
+
+memberSuffix
+    : DOT identifierName                                                   # DotAccess
+    | LBRACK expression RBRACK                                             # IndexAccess
+    ;
+
+
+constructorExpr
+    : NEW (constructorExpr | primaryExpr) memberSuffix* arguments?
+    ;
+
+arguments
+    : LPAREN argList? RPAREN
     ;
 
 argList
-    : expression (COMMA expression)*
+    : argument (COMMA argument)* COMMA?
+    ;
+
+argument
+    : ELLIPSIS expression                                                  # SpreadArgument
+    | expression                                                           # ValueArgument
     ;
 
 primaryExpr
@@ -140,18 +208,50 @@ primaryExpr
     | arrayLiteral                                                         # ArrayExpr
     | objectLiteral                                                        # ObjectExpr
     | templateLiteral                                                      # TemplateExpr
+    | THIS                                                                 # ThisExpr
     | IDENTIFIER                                                           # IdExpr
-    | (INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER)        # NumberExpr
+    | (INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER)         # NumberExpr
     | STRING                                                               # StringExpr
     | (TRUE | FALSE | NULL_LITERAL | UNDEFINED)                            # LiteralExpr
     ;
 
+
 arrayLiteral
-    : LBRACK (expression (COMMA expression)*)? RBRACK
+    : LBRACK (arrayElement? COMMA)* arrayElement? RBRACK
     ;
 
+arrayElement
+    : ELLIPSIS expression                                                  # SpreadElement
+    | expression                                                           # ValueElement
+    ;
+
+
 objectLiteral
-    : LBRACE (IDENTIFIER COLON expression (COMMA IDENTIFIER COLON expression)*)? RBRACE
+    : LBRACE (objectProperty (COMMA objectProperty)* COMMA?)? RBRACE
+    ;
+
+objectProperty
+    : ELLIPSIS expression                                                  # SpreadProperty
+    | ASYNC? propertyName LPAREN paramList? RPAREN block                   # MethodProperty
+    | propertyName COLON expression                                        # KeyValueProperty
+    | IDENTIFIER                                                           # ShorthandProperty
+    ;
+
+propertyName
+    : LBRACK expression RBRACK                                             # ComputedKey
+    | identifierName                                                       # NamedKey
+    | STRING                                                               # StringKey
+    | (INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER)         # NumericKey
+    ;
+
+identifierName
+    : IDENTIFIER | AWAIT | BREAK | CASE | CATCH | CLASS | CONST | CONTINUE
+    | DEBUGGER | DEFAULT | DELETE | DO | ELSE | EXPORT | EXTENDS | FINALLY
+    | FOR | FUNCTION | IF | IMPORT | IN | OF | INSTANCEOF | NEW | RETURN
+    | SUPER | SWITCH | THIS | THROW | TRY | TYPEOF | VAR | VOID | WHILE
+    | WITH | YIELD | LET | STATIC | IMPLEMENTS | INTERFACE | PACKAGE
+    | PRIVATE | PROTECTED | PUBLIC | ASYNC | NULL_LITERAL | UNDEFINED
+    | TRUE | FALSE
     ;
 
 templateLiteral
@@ -160,20 +260,36 @@ templateLiteral
 
 // ============================================================================
 // PART 5: Function Forms (Normal, Anonymous, Arrow, Async, Generator, IIFE)
-// Teammate 5: Edit only inside this section.
-// Add: arrow with block/multiple params, async function / await,
-// generator function* / yield, default params (a = 1), rest params (...args).
 // ============================================================================
 
 functionDecl
-    : FUNCTION IDENTIFIER LPAREN paramList? RPAREN block
+    : ASYNC? FUNCTION MULT? IDENTIFIER LPAREN paramList? RPAREN block
     ;
 
 functionExpr
-    : FUNCTION IDENTIFIER? LPAREN paramList? RPAREN block                  # NormalFuncExpr
-    | IDENTIFIER ARROW expression                                          # ArrowFuncSimple
+    : ASYNC? FUNCTION MULT? IDENTIFIER? LPAREN paramList? RPAREN block     # NormalFuncExpr
+    | ASYNC? IDENTIFIER ARROW arrowBody                                    # ArrowFuncSimple
+    | ASYNC? LPAREN paramList? RPAREN ARROW arrowBody                      # ArrowFuncParen
+    ;
+
+arrowBody
+    : block
+    | {_input.LA(1) != LBRACE}? expression
     ;
 
 paramList
-    : IDENTIFIER (COMMA IDENTIFIER)*
+    : parameter (COMMA parameter)* (COMMA restParameter?)?
+    | restParameter
+    ;
+
+parameter
+    : IDENTIFIER (ASSIGN expression)?
+    ;
+
+restParameter
+    : ELLIPSIS IDENTIFIER
+    ;
+
+yieldExpr
+    : YIELD (MULT expression | expression)?
     ;
