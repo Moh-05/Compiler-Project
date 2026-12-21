@@ -144,7 +144,7 @@ varKind
 
 switchStmt
     : SWITCH LPAREN expression RPAREN
-      LBRACE (switchCase | defaultClause)* RBRACE                       # SwitchBlockStmt
+      LBRACE switchCase* (defaultClause switchCase*)? RBRACE            # SwitchBlockStmt
     ;
 
 switchCase

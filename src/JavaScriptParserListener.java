@@ -381,18 +381,6 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitLogicalAndExpr(JavaScriptParser.LogicalAndExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code NullishExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterNullishExpr(JavaScriptParser.NullishExprContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code NullishExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitNullishExpr(JavaScriptParser.NullishExprContext ctx);
-	/**
 	 * Enter a parse tree produced by the {@code AssignExpr}
 	 * labeled alternative in {@link JavaScriptParser#expression}.
 	 * @param ctx the parse tree
@@ -429,18 +417,6 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 */
 	void exitPowerExpr(JavaScriptParser.PowerExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code LogicalOrExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterLogicalOrExpr(JavaScriptParser.LogicalOrExprContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code LogicalOrExpr}
-	 * labeled alternative in {@link JavaScriptParser#expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitLogicalOrExpr(JavaScriptParser.LogicalOrExprContext ctx);
-	/**
 	 * Enter a parse tree produced by the {@code MulDivExpr}
 	 * labeled alternative in {@link JavaScriptParser#expression}.
 	 * @param ctx the parse tree
@@ -464,6 +440,18 @@ public interface JavaScriptParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitEqualityExpr(JavaScriptParser.EqualityExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LogicalOrNullishExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterLogicalOrNullishExpr(JavaScriptParser.LogicalOrNullishExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LogicalOrNullishExpr}
+	 * labeled alternative in {@link JavaScriptParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitLogicalOrNullishExpr(JavaScriptParser.LogicalOrNullishExprContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code AddSubExpr}
 	 * labeled alternative in {@link JavaScriptParser#expression}.
